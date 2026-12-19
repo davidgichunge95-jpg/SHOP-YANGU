@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duka Lako | Clothes + Ordering System | GlobaltechKE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box} body{font-family:Inter,sans-serif;background:#f6f7fb;color:#111}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 4%;background:#111;color:#fff;position:sticky;top:0;z-index:10}
+.logo{font-weight:800;font-size:22px}.logo span{color:#25D366}
+button,.btn{background:#111;color:#fff;border:none;padding:11px 16px;border-radius:8px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block}
+.btn-green{background:#25D366}.btn-red{background:#e11d48}.btn-blue{background:#0a3d91}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+section{padding:25px 4%} .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)} .card img{width:100%;height:280px;object-fit:cover;border-radius:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px} .kpi{background:#fff;padding:18px;border-radius:12px} .kpi b{font-size:22px}
+table{width:100%;background:#fff;border-collapse:collapse} th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+.tabs button{margin-right:6px;background:#fff;color:#111;border:1px solid #ddd}
+.tabs button.active{background:#111;color:#fff}
+.hidden{display:none} .badge{background:#e6ffe9;color:#0a7a2e;padding:3px 8px;border-radius:20px;font-size:12px}
+.float{position:fixed;right:18px;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;z-index:99;color:#fff}
+#waFloat{bottom:90px;background:#25D366} #buyFloat{bottom:20px;background:#111;font-size:13px;width:80px;height:50px;border-radius:25px}
+.cart-box{position:fixed;top:70px;right:10px;background:#fff;width:360px;max-width:92%;padding:18px;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50;max-height:85vh;overflow:auto}
+@media(max-width:768px){.grid{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.card img{height:200px}}
+/* Receipt print */
+@media print{body *{visibility:hidden} #receipt,#receipt *{visibility:visible} #receipt{position:absolute;top:0;left:0;width:100%}}
+#receipt{background:#fff;padding:20px;border:2px solid #111;border-radius:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Duka<span>Lako</span> 👕</div>
+  <div>
+    <button onclick="showView('customer')">🛍️ Shop</button>
+    <button onclick="showView('login')">🔐 Login Staff / Admin</button>
+    <button onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<!-- ============ CUSTOMER PANEL ============ -->
+<div id="view-customer">
+  <section style="background:#111;color:#fff;border-radius:0 0 20px 20px">
+    <h1>Nguo Kali, Bei Poa, Delivery Haraka</h1>
+    <p>✅ Refund / Change within 2 days kama imekuwa oversize / undersize &nbsp; ✅ Free Delivery Meru Town &nbsp; ✅ Free Packaging</p>
+    <p>📍 Pick Points: Nanyuki, Nakuru, Nkubu, Embu, Thika, Nairobi — bei inabadilika kulingana na point</p>
+    <a href="#shop" class="btn btn-green">Buy Now ⬇️</a>
+  </section>
+
+  <section>
+    <h3>Filter Nguo</h3>
+    <select id="fGender" onchange="renderProducts()"><option value="all">Gender: All</option><option>Men</option><option>Women</option><option>Unisex</option></select>
+    <select id="fAge" onchange="renderProducts()"><option value="all">Age: All</option><option>Kids 0-5</option><option>Kids 6-12</option><option>Teen 13-17</option><option>Adult 18+</option></select>
+    <select id="fType" onchange="renderProducts()"><option value="all">Type: All</option><option>T-Shirt</option><option>Dress</option><option>Jeans</option><option>Hoodie</option><option>Trouser</option><option>Shirt</option></select>
+    <input id="fSearch" placeholder="Tafuta nguo..." oninput="renderProducts()">
+  </section>
+
+  <section id="shop"><h2>All Clothes</h2><div class="grid" id="products"></div></section>
+
+  <section style="background:#fff;border-radius:14px;margin:0 4%">
+    <h3>⭐ Customer Reviews</h3>
+    <div id="reviews"></div>
+    <input id="revName" placeholder="Jina lako">
+    <select id="revStars"><option>⭐⭐⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐</option></select>
+    <textarea id="revText" placeholder="Umeipenda nguo? Andika hapa..."></textarea>
+    <button class="btn-green" onclick="addReview()">Post Review</button>
+  </section>
+  <br>
+</div>
+
+<!-- ============ CART ============ -->
+<div id="cartBox" class="cart-box hidden">
+  <h3>Your Order</h3>
+  <div id="cartItems"></div>
+  <p><b>Subtotal: KSh <span id="subTotal">0</span></b></p>
+  <input id="custName" placeholder="Jina lako *">
+  <input id="custPhone" placeholder="WhatsApp number e.g 2547... *">
+  <select id="pickPoint" onchange="updateTotal()"></select>
+  <p>Delivery Fee: KSh <span id="delFee">0</span> | <b>Total: KSh <span id="grandTotal">0</span></b></p>
+  <select id="payMethod"><option>M-Pesa Till</option><option>Cash on Delivery</option></select>
+  <button class="btn btn-green" onclick="placeOrder()">Order via WhatsApp ✅</button>
+  <button onclick="toggleCart()">Close</button>
+  <p style="font-size:13px">Lipa Till: <b id="tillNo">123456</b></p>
+  <div id="receipt" class="hidden"></div>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<div id="view-login" class="hidden"><section style="max-width:420px;margin:auto;background:#fff;border-radius:14px">
+  <h2>Login</h2>
+  <input id="loginUser" placeholder="Username: admin / staff">
+  <input id="loginPass" type="password" placeholder="Password: admin123 / staff123">
+  <button class="btn" onclick="doLogin()">Login</button>
+  <p style="font-size:13px;margin-top:10px">Admin anaona kila kitu. Staff anaona sales tu, haoni profit.</p>
+</section></div>
+
+<!-- ============ ADMIN / STAFF PANEL ============ -->
+<div id="view-panel" class="hidden">
+  <section>
+    <h2 id="panelTitle">Admin Panel</h2>
+    <p id="whoIs"></p>
+    <div class="tabs">
+      <button class="active" onclick="tab('dash',this)">Dashboard</button>
+      <button onclick="tab('orders',this)">Orders</button>
+      <button onclick="tab('stock',this)">Stock / Products</button>
+      <button onclick="tab('points',this)" id="pointsTab">Pick Points</button>
+      <button onclick="tab('staff',this)" id="staffTab">Staff</button>
+      <button onclick="tab('expenses',this)" id="expensesTab">Expenses</button>
+      <button onclick="tab('audit',this)">Audit Log</button>
+    </div>
+  </section>
+  <!-- DASHBOARD - ADMIN ONLY PROFIT -->
+  <section id="tab-dash">
+    <div class="kpis">
+      <div class="kpi">Total Sales<br><b>KSh <span id="kSales">0</span></b></div>
+      <div class="kpi">Total Stock Value<br><b>KSh <span id="kStock">0</span></b></div>
+      <div class="kpi adminOnly">Gross Profit<br><b>KSh <span id="kGross">0</span></b></div>
+      <div class="kpi adminOnly">Net Profit<br><b>KSh <span id="kNet">0</span></b></div>
+      <div class="kpi adminOnly">Expenses<br><b>KSh <span id="kExp">0</span></b></div>
+      <div class="kpi">Orders Today<br><b><span id="kOrders">0</span></b></div>
+      <div class="kpi">Low Stock Alert<br><b id="kLow">None</b></div>
+      <div class="kpi adminOnly">Progress vs Last Month<br><b id="kProgress">+0%</b><br><small>Comparison: Sales this month vs target</small></div>
+    </div>
+    <br><h3>Recent Orders</h3><div id="dashOrders"></div>
+  </section>
+  <section id="tab-orders" class="hidden"><h3>All Orders</h3><div id="ordersList"></div></section>
+  <section id="tab-stock" class="hidden">
+    <h3>Stock / Products</h3>
+    <div id="stockAdminOnly">
+      <input id="pName" placeholder="Product name e.g Ladies Dress">
+      <select id="pType"><option>T-Shirt</option><option>Dress</option><option>Jeans</option><option>Hoodie</option><option>Trouser</option><option>Shirt</option></select>
+      <select id="pGender"><option>Men</option><option>Women</option><option>Unisex</option></select>
+      <select id="pAge"><option>Kids 0-5</option><option>Kids 6-12</option><option>Teen 13-17</option><option>Adult 18+</option></select>
+      <input id="pSize" placeholder="Sizes e.g S,M,L,XL">
+      <input id="pBuy" type="number" placeholder="Buying Price (Admin only)">
+      <input id="pSell" type="number" placeholder="Selling Price">
+      <input id="pQty" type="number" placeholder="Quantity / Stock">
+      <input id="pAlert" type="number" placeholder="Low stock alert e.g 5">
+      <input id="pImg" placeholder="Photo link / images/dress1.webp">
+      <button class="btn-green" onclick="addProduct()">+ Add Product / Update Photo</button>
+    </div>
+    <br><div id="stockList"></div>
+  </section>
+  <section id="tab-points" class="hidden">
+    <h3>Pick Points (Admin can Add / Edit / Delete)</h3>
+    <div id="pointsAdminOnly"><input id="ppName" placeholder="Pick point e.g Isiolo"><input id="ppFee" type="number" placeholder="Delivery fee"><button class="btn-green" onclick="addPoint()">+ Add Pick Point</button></div>
+    <br><div id="pointsList"></div>
+  </section>
+
+  <section id="tab-staff" class="hidden">
+    <h3>Staff Management (Admin Only)</h3>
+    <input id="sName" placeholder="Staff name"><input id="sUser" placeholder="Username"><input id="sPass" placeholder="Password">
+    <button class="btn-green" onclick="addStaff()">+ Add Staff</button><br><br><div id="staffList"></div>
+  </section>
+  <section id="tab-expenses" class="hidden">
+    <h3>Expenses (Admin Only)</h3>
+    <input id="eName" placeholder="Expense e.g Transport, Packaging"><input id="eAmt" type="number" placeholder="Amount">
+    <button class="btn-green" onclick="addExpense()">+ Add Expense</button><br><br><div id="expenseList"></div>
+  </section>
+  <section id="tab-audit" class="hidden"><h3>Audit Log - Who Did What</h3><div id="auditList"></div></section>
+  <section><button class="btn-red" onclick="logout()">Logout</button></section>
+</div>
+<!-- FLOATING BUTTONS -->
+<a href="https://wa.me/254792485344" id="waFloat" class="float">💬</a>
+<a href="#shop" id="buyFloat" class="float" onclick="showView('customer')">BUY NOW</a>
+<script>
+// ===== DATA - saved in browser =====
+let DB = JSON.parse(localStorage.getItem('dukaDB') || 'null') || {
+  products:[
+    {id:1,name:"Men T-Shirt",type:"T-Shirt",gender:"Men",age:"Adult 18+",sizes:"M,L,XL",buy:400,sell:800,qty:20,alert:5,img:"https://via.placeholder.com/400x400?text=T-Shirt"},
+    {id:2,name:"Ladies Dress",type:"Dress",gender:"Women",age:"Adult 18+",sizes:"S,M,L",buy:800,sell:1500,qty:12,alert:5,img:"https://via.placeholder.com/400x400?text=Dress"},
+    {id:3,name:"Kids Set",type:"T-Shirt",gender:"Unisex",age:"Kids 6-12",sizes:"4,6,8,10",buy:600,sell:1200,qty:3,alert:5,img:"https://via.placeholder.com/400x400?text=Kids"},
+  ],
+  orders:[], staff:[{name:"Mary Staff",user:"staff",pass:"staff123"}],
+  points:[{name:"Meru Town",fee:0},{name:"Nanyuki",fee:300},{name:"Nakuru",fee:500},{name:"Nkubu",fee:150},{name:"Embu",fee:400},{name:"Thika",fee:500},{name:"Nairobi",fee:500}],
+  expenses:[{name:"Packaging",amt:2000}], reviews:[{name:"Faith",stars:"⭐⭐⭐⭐⭐",text:"Nguo nzuri sana, delivery haraka Meru!"}],
+  audit:[], till:"123456", adminWhats:"254792485344"
+};
+let cart=[], currentUser=null, currentRole=null;
+function save(){ localStorage.setItem('dukaDB', JSON.stringify(DB)); }
+function log(msg){ DB.audit.unshift({who:currentUser||'Customer',msg,time:new Date().toLocaleString()}); save(); }
+// ===== CUSTOMER =====
+function showView(v){
+  ['customer','login','panel'].forEach(x=>document.getElementById('view-'+x).classList.add('hidden'));
+  document.getElementById('view-'+v).classList.remove('hidden');
+  if(v==='customer') renderProducts();
+}
+function renderProducts(){
+  const g=document.getElementById('fGender').value, a=document.getElementById('fAge').value, t=document.getElementById('fType').value, s=(document.getElementById('fSearch').value||'').toLowerCase();
+  document.getElementById('products').innerHTML = DB.products.filter(p=>
+    (g==='all'||p.gender===g)&&(a==='all'||p.age===a)&&(t==='all'||p.type===t)&&p.name.toLowerCase().includes(s)
+  ).map(p=>`
+    <div class="card">
+      <img src="${p.img}" loading="lazy" alt="${p.name}">
+      <h3>${p.name}</h3><p>${p.type} • ${p.gender} • ${p.age}</p><p>Sizes: ${p.sizes}</p>
+      <p><b>KSh ${p.sell}</b> ${p.qty<=p.alert?'<span class="badge">Low Stock: '+p.qty+' left</span>':'<span class="badge">In Stock: '+p.qty+'</span>'}</p>
+      <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+    </div>`).join('') || 'Hakuna nguo inayolingana.';
+  document.getElementById('reviews').innerHTML = DB.reviews.map(r=>`<p><b>${r.name}</b> ${r.stars}<br>${r.text}</p><hr>`).join('');
+  const pp=document.getElementById('pickPoint'); pp.innerHTML=DB.points.map(p=>`<option value="${p.fee}">${p.name} - KSh ${p.fee}</option>`).join('');
+  document.getElementById('tillNo').innerText=DB.till; updateTotal();
+}
+function addToCart(id){ const p=DB.products.find(x=>x.id===id); if(p.qty<=0) return alert('Out of stock'); cart.push(p); document.getElementById('cartCount').innerText=cart.length; toggleCart(true); }
+function toggleCart(open){ const b=document.getElementById('cartBox'); if(open) b.classList.remove('hidden'); else b.classList.toggle('hidden'); let t=0, h=''; cart.forEach((p,i)=>{t+=p.sell; h+=`<p>${p.name} - KSh ${p.sell} <button onclick="cart.splice(${i},1);document.getElementById('cartCount').innerText=cart.length;toggleCart(true)">X</button></p>`}); document.getElementById('cartItems').innerHTML=h||'Cart iko tupu'; document.getElementById('subTotal').innerText=t; updateTotal(); }
+function updateTotal(){ const fee=+document.getElementById('pickPoint').value||0; const sub=+document.getElementById('subTotal').innerText||0; document.getElementById('delFee').innerText=fee; document.getElementById('grandTotal').innerText=sub+fee; }
+function placeOrder(){
+  if(!cart.length) return alert('Cart iko tupu');
+  const name=document.getElementById('custName').value||'Customer', phone=document.getElementById('custPhone').value;
+  if(!phone) return alert('Weka WhatsApp number yako');
+  const point=document.getElementById('pickPoint').selectedOptions[0].text, fee=+document.getElementById('pickPoint').value;
+  let sub=0; cart.forEach(p=>{sub+=p.sell; p.qty--;});
+  const total=sub+fee, pay=document.getElementById('payMethod').value;
+  const order={id:Date.now(),customer:name,phone,items:cart.map(p=>p.name).join(', '),sub,fee,total,pay,point,status:'New',date:new Date().toLocaleString()};
+  DB.orders.unshift(order); log('New order: '+order.items+' - KSh '+total+' by '+name); save();
+
+  // 1. ALERT TO ADMIN WHATSAPP
+  const adminMsg=`🔔 NEW ORDER!%0A%0ACustomer: ${name}%0APhone: ${phone}%0AItems: ${order.items}%0APick Point: ${point}%0APayment: ${pay}%0ATotal: KSh ${total}`;
+  window.open(`https://wa.me/${DB.adminWhats}?text=${adminMsg}`,'_blank');
+
+  // 2. AUTO THANK YOU TO CUSTOMER WHATSAPP
+  setTimeout(()=>{
+    const thanks=`Hi ${name}! Asante sana kwa ku-order na Duka Lako 🙏%0A%0AOrder yako: ${order.items}%0ATotal: KSh ${total} (Delivery: KSh ${fee} - ${point})%0A%0A✅ Free Packaging%0A✅ Refund / Change within 2 days kama size haikufaa%0A%0ATutakutumia update ya delivery. Asante!`;
+    window.open(`https://wa.me/${phone}?text=${thanks}`,'_blank');
+  },800);
+
+  // 3. COLOURED RECEIPT - PRINT via WhatsApp / Bluetooth / Normal
+  const r=document.getElementById('receipt'); r.classList.remove('hidden');
+  r.innerHTML=`<div style="background:#111;color:#fff;padding:15px;text-align:center"><h2>DUKA LAKO 👕</h2><p>Meru Town | Till ${DB.till}</p></div><p><b>Receipt #${order.id}</b><br>Customer: ${name}<br>Date: ${order.date}<br>Pick Point: ${point}</p><hr>${cart.map(p=>`<p>${p.name} - KSh ${p.sell}</p>`).join('')}<hr><p>Subtotal: KSh ${sub}<br>Delivery: KSh ${fee}<br><b>Total: KSh ${total}</b><br>Payment: ${pay}</p><p>✅ Free Packaging | ✅ Change within 2 days</p><button class="btn" onclick="window.print()">🖨️ Print / Save PDF / Share via Bluetooth / WhatsApp</button>`;
+  cart=[]; document.getElementById('cartCount').innerText=0; renderProducts(); refreshPanel();
+  alert('Order imetumwa! Admin amepata alert, na wewe utapata Thank You kwa WhatsApp. Receipt iko hapa chini - print au share.');
+}
+function addReview(){ const n=document.getElementById('revName').value||'Customer', t=document.getElementById('revText').value; if(!t) return alert('Andika review'); DB.reviews.unshift({name:n,stars:document.getElementById('revStars').value,text:t}); save(); renderProducts(); }
+
+// ===== LOGIN / ROLES =====
+function doLogin(){
+  const u=document.getElementById('loginUser').value, p=document.getElementById('loginPass').value;
+  if(u==='admin'&&p==='admin123'){ currentUser='Admin'; currentRole='admin'; }
+  else { const s=DB.staff.find(x=>x.user===u&&x.pass===p); if(s){currentUser=s.name; currentRole='staff';} else return alert('Wrong login'); }
+  log('Logged in as '+currentRole); showView('panel'); refreshPanel();
+}
+function logout(){ log('Logged out'); currentUser=null; currentRole=null; showView('customer'); }
+function tab(name,btn){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+  ['dash','orders','stock','points','staff','expenses','audit'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));
+  document.getElementById('tab-'+name).classList.remove('hidden');
+}
+function refreshPanel(){
+  const isAdmin=currentRole==='admin';
+  document.getElementById('panelTitle').innerText=isAdmin?'Admin Panel':'Staff Panel - Sales Only';
+  document.getElementById('whoIs').innerText='Logged in as: '+currentUser+' ('+currentRole+')';
+  // Staff cannot see profit / staff / expenses / points editing
+  document.querySelectorAll('.adminOnly').forEach(e=>e.style.display=isAdmin?'block':'none');
+  ['pointsTab','staffTab','expensesTab'].forEach(id=>document.getElementById(id).style.display=isAdmin?'inline-block':'none');
+  document.getElementById('stockAdminOnly').style.display=isAdmin?'block':'none';
+  document.getElementById('pointsAdminOnly').style.display=isAdmin?'block':'none';
+
+  const sales=DB.orders.reduce((a,o)=>a+o.total,0);
+  const stockVal=DB.products.reduce((a,p)=>a+p.qty*p.sell,0);
+  const cost=DB.orders.reduce((a,o)=>a+o.sub*0.55,0); // approx cost, admin edits buying price in real version
+  const gross=sales-cost, exp=DB.expenses.reduce((a,e)=>a+e.amt,0), net=gross-exp;
+  document.getElementById('kSales').innerText=sales; document.getElementById('kStock').innerText=stockVal;
+  document.getElementById('kGross').innerText=gross; document.getElementById('kNet').innerText=net; document.getElementById('kExp').innerText=exp;
+  document.getElementById('kOrders').innerText=DB.orders.length;
+  document.getElementById('kLow').innerText=DB.products.filter(p=>p.qty<=p.alert).map(p=>p.name).join(', ')||'None';
+  document.getElementById('kProgress').innerText='+'+Math.min(100,Math.round(sales/50000*100))+'% of KSh 50,000 target';
+
+  const orderHTML=DB.orders.map(o=>`<tr><td>#${o.id}<br>${o.date}</td><td>${o.customer}<br>${o.phone}</td><td>${o.items}</td><td>${o.point}</td><td>KSh ${o.total}</td><td>${o.pay}</td><td>${o.status} <button onclick="updateOrder(${o.id})">Update Sale</button> <button onclick="printReceipt(${o.id})">Receipt</button></td></tr>`).join('');
+  document.getElementById('dashOrders').innerHTML=`<table><tr><th>Order</th><th>Customer</th><th>Items</th><th>Point</th><th>Total</th><th>Pay</th><th>Action</th></tr>${orderHTML}</table>`;
+  document.getElementById('ordersList').innerHTML=document.getElementById('dashOrders').innerHTML;
+
+  document.getElementById('stockList').innerHTML=`<table><tr><th>Photo / Name</th><th>Type / Gender / Age / Sizes</th><th>Buying (Admin)</th><th>Selling</th><th>Stock</th><th>Action</th></tr>`+DB.products.map(p=>`<tr><td><img src="${p.img}" width="60"><br>${p.name}</td><td>${p.type} / ${p.gender} / ${p.age}<br>${p.sizes}</td><td>${isAdmin?'KSh '+p.buy:'🔒 Hidden'}</td><td>KSh ${p.sell}</td><td>${p.qty} ${p.qty<=p.alert?'⚠️ LOW':''}</td><td>${isAdmin?`<button onclick="editProduct(${p.id})">Edit Price / Stock / Photo</button> <button class="btn-red" onclick="deleteProduct(${p.id})">Delete</button>`:'<small>Staff: view only</small>'}</td></tr>`).join('')+'</table>';
+  document.getElementById('pointsList').innerHTML=DB.points.map((pp,i)=>`<p>${pp.name} - KSh ${pp.fee} ${isAdmin?`<button onclick="editPoint(${i})">Edit</button> <button class="btn-red" onclick="DB.points.splice(${i},1);save();refreshPanel()">Delete</button>`:''}</p>`).join('');
+  document.getElementById('staffList').innerHTML=DB.staff.map((s,i)=>`<p>${s.name} (${s.user}) <button class="btn-red" onclick="DB.staff.splice(${i},1);save();refreshPanel();log('Removed staff ${s.name}')">Remove</button></p>`).join('');
+  document.getElementById('expenseList').innerHTML=DB.expenses.map(e=>`<p>${e.name} - KSh ${e.amt}</p>`).join('');
+  document.getElementById('auditList').innerHTML=DB.audit.map(a=>`<p><b>${a.time}</b> - ${a.who}: ${a.msg}</p>`).join('');
+}
+function updateOrder(id){ const o=DB.orders.find(x=>x.id===id); const s=prompt('Update status: New / Paid / Delivered / Returned',o.status); if(s){o.status=s; log('Updated order #'+id+' to '+s); save(); refreshPanel();} }
+function printReceipt(id){ const o=DB.orders.find(x=>x.id===id); const r=document.getElementById('receipt'); r.classList.remove('hidden'); r.innerHTML=`<div style="background:#111;color:#fff;padding:15px;text-align:center"><h2>DUKA LAKO 👕</h2></div><p>Receipt #${o.id}<br>${o.customer} - ${o.phone}<br>${o.date}</p><p>${o.items}</p><p><b>Total: KSh ${o.total}</b> - ${o.pay}</p><button class="btn" onclick="window.print()">Print / PDF / Bluetooth</button>`; window.scrollTo(0,0); r.scrollIntoView(); }
+function addProduct(){ const p={id:Date.now(),name:document.getElementById('pName').value,type:document.getElementById('pType').value,gender:document.getElementById('pGender').value,age:document.getElementById('pAge').value,sizes:document.getElementById('pSize').value,buy:+document.getElementById('pBuy').value||0,sell:+document.getElementById('pSell').value||0,qty:+document.getElementById('pQty').value||0,alert:+document.getElementById('pAlert').value||5,img:document.getElementById('pImg').value||'https://via.placeholder.com/400x400?text=Clothes'}; if(!p.name) return alert('Weka jina'); DB.products.push(p); log('Added product '+p.name); save(); refreshPanel(); renderProducts(); }
+function editProduct(id){ const p=DB.products.find(x=>x.id===id); p.buy=+prompt('Buying Price',p.buy)||p.buy; p.sell=+prompt('Selling Price',p.sell)||p.sell; p.qty=+prompt('Stock Qty',p.qty)||p.qty; const img=prompt('Photo link (weka mpya kama unataka kubadilisha)',p.img); if(img) p.img=img; log('Edited '+p.name+' - price/stock/photo'); save(); refreshPanel(); renderProducts(); }
+function deleteProduct(id){ if(!confirm('Delete?')) return; DB.products=DB.products.filter(p=>p.id!==id); log('Deleted product #'+id); save(); refreshPanel(); renderProducts(); }
+function addPoint(){ const n=document.getElementById('ppName').value, f=+document.getElementById('ppFee').value||0; if(!n) return; DB.points.push({name:n,fee:f}); log('Added pick point '+n); save(); refreshPanel(); renderProducts(); }
+function editPoint(i){ DB.points[i].fee=+prompt('New delivery fee for '+DB.points[i].name,DB.points[i].fee)||DB.points[i].fee; log('Edited pick point '+DB.points[i].name); save(); refreshPanel(); renderProducts(); }
+function addStaff(){ const n=document.getElementById('sName').value,u=document.getElementById('sUser').value,p=document.getElementById('sPass').value; if(!u) return; DB.staff.push({name:n,user:u,pass:p}); log('Added staff '+n); save(); refreshPanel(); }
+function addExpense(){ const n=document.getElementById('eName').value,a=+document.getElementById('eAmt').value||0; DB.expenses.push({name:n,amt:a}); log('Added expense '+n+' KSh '+a); save(); refreshPanel(); }
+
+renderProducts();
+</script>
+</body>
+</html>
