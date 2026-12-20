@@ -1,290 +1,624 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Duka Lako | Clothes + Ordering System | GlobaltechKE</title>
+<title>Duka Lako | Clothes Ordering System | GlobaltechKE</title>
+<meta name="description" content="Quality clothes in Meru. Order online, pay with M-Pesa, free delivery in Meru Town.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box} body{font-family:Inter,sans-serif;background:#f6f7fb;color:#111}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 4%;background:#111;color:#fff;position:sticky;top:0;z-index:10}
-.logo{font-weight:800;font-size:22px}.logo span{color:#25D366}
-button,.btn{background:#111;color:#fff;border:none;padding:11px 16px;border-radius:8px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block}
-.btn-green{background:#25D366}.btn-red{background:#e11d48}.btn-blue{background:#0a3d91}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
-section{padding:25px 4%} .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)} .card img{width:100%;height:280px;object-fit:cover;border-radius:10px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px} .kpi{background:#fff;padding:18px;border-radius:12px} .kpi b{font-size:22px}
-table{width:100%;background:#fff;border-collapse:collapse} th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
-.tabs button{margin-right:6px;background:#fff;color:#111;border:1px solid #ddd}
-.tabs button.active{background:#111;color:#fff}
-.hidden{display:none} .badge{background:#e6ffe9;color:#0a7a2e;padding:3px 8px;border-radius:20px;font-size:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f6f7fb;color:#111;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 4%;background:#111;color:#fff;position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;font-size:22px;display:flex;align-items:center;gap:8px}.logo span{color:#25D366}.logo img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid #25D366}
+button,.btn{background:#111;color:#fff;border:none;padding:11px 16px;border-radius:8px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block;font-size:14px}
+.btn-green{background:#25D366}.btn-red{background:#dc2626}.btn-blue{background:#2563eb}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:14px}
+section{padding:25px 4%}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card img{width:100%;height:280px;object-fit:cover;border-radius:10px;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{background:#fff;padding:18px;border-radius:12px}.kpi b{font-size:22px}
+table{width:100%;background:#fff;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:14px;vertical-align:top}
+.tabs button{margin:0 6px 6px 0;background:#fff;color:#111;border:1px solid #ddd}.tabs button.active{background:#111;color:#fff}
+.hidden{display:none}.badge{background:#e6ffe9;color:#0a7a2e;padding:3px 8px;border-radius:20px;font-size:12px}
 .float{position:fixed;right:18px;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;z-index:99;color:#fff}
-#waFloat{bottom:90px;background:#25D366} #buyFloat{bottom:20px;background:#111;font-size:13px;width:80px;height:50px;border-radius:25px}
-.cart-box{position:fixed;top:70px;right:10px;background:#fff;width:360px;max-width:92%;padding:18px;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50;max-height:85vh;overflow:auto}
-@media(max-width:768px){.grid{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.card img{height:200px}}
-/* Receipt print */
-@media print{body *{visibility:hidden} #receipt,#receipt *{visibility:visible} #receipt{position:absolute;top:0;left:0;width:100%}}
-#receipt{background:#fff;padding:20px;border:2px solid #111;border-radius:12px}
+#waFloat{bottom:90px;background:#25D366}#buyFloat{bottom:20px;background:#111;font-size:12px;width:85px;height:50px;border-radius:25px}
+.cart-box{position:fixed;top:70px;right:10px;background:#fff;width:390px;max-width:92%;padding:18px;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50;max-height:85vh;overflow:auto}
+.size-check label{display:inline-block;margin:5px;background:#fff;border:1px solid #ddd;padding:8px 12px;border-radius:20px;cursor:pointer}.size-check input{width:auto;margin-right:5px}
+.gender-check label{display:inline-block;margin:5px;background:#fff;border:1px solid #ddd;padding:10px 14px;border-radius:20px;cursor:pointer}.gender-check input{width:auto;margin-right:5px}
+.status-select{padding:8px;border-radius:8px;font-weight:700;border:1px solid #ddd}
+.pass-wrap{position:relative}.pass-wrap input{padding-right:48px}.eye{position:absolute;right:6px;top:6px;width:36px;height:36px;padding:0;background:#f2f7ff;color:#111;border-radius:8px;font-size:16px}
+.smart-list{display:flex;flex-direction:column;gap:10px}
+.smart-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;padding:14px 16px;border-radius:12px;border:1px solid #eee;box-shadow:0 1px 4px rgba(0,0,0,.04);flex-wrap:wrap}
+.smart-row .left{display:flex;align-items:center;gap:12px;flex:1;min-width:200px}
+.smart-row .dot{width:38px;height:38px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.smart-row .title{font-weight:700;font-size:15px}.smart-row .sub{font-size:13px;color:#666}
+.smart-row .fee{background:#e6ffe9;color:#0a7a2e;padding:6px 12px;border-radius:20px;font-weight:800;font-size:14px;white-space:nowrap}
+.smart-row .fee.free{background:#f2f7ff;color:#0a3d91}
+.smart-row .actions{display:flex;gap:8px;flex-shrink:0}.smart-row .actions button{padding:8px 14px;font-size:13px;margin:0}
+.order-card{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px}
+.logo-box{background:#f2f7ff;padding:16px;border-radius:12px;border:2px dashed #2563eb}
+/* ===== PRODUCT DETAIL - EXACT FORMAT FROM YOUR PHOTO ===== */
+.detail-wrap{max-width:520px;margin:0 auto;background:#fff;padding-bottom:95px}
+.detail-hero{position:relative;background:#eee}
+.detail-hero img{width:100%;height:520px;object-fit:cover;display:block}
+.detail-hero .back{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.35);color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
+.detail-hero .topicons{position:absolute;top:12px;right:12px;display:flex;gap:10px}
+.detail-hero .topicons span{background:rgba(0,0,0,.35);color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
+.detail-hero .counter{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.detail-hero .tabs-top{position:absolute;top:58px;left:0;right:0;display:flex;gap:22px;padding:0 16px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);font-size:15px}
+.detail-hero .tabs-top span.active{color:#ff3d00;border-bottom:3px solid #ff3d00;padding-bottom:4px;text-shadow:none}
+.detail-hero .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px}
+.limited-banner{background:linear-gradient(90deg,#ff3d00,#ff6d00);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.limited-banner b{font-size:20px}.limited-banner span{font-size:13px;opacity:.95}
+.detail-price{padding:16px 16px 6px}
+.detail-price .now{color:#e53935;font-size:28px;font-weight:800}
+.detail-price .was{color:#999;text-decoration:line-through;font-size:15px;margin-left:6px}
+.detail-price .off{color:#e53935;font-size:15px;margin-left:4px}
+.detail-title{font-size:19px;line-height:1.35;margin-top:10px;font-weight:500}
+.detail-rating{color:#666;margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.detail-box{background:#fff;padding:14px 16px;border-top:8px solid #f6f7fb}
+.color-thumb{width:62px;height:62px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}
+.color-thumb.active{border-color:#e53935}
+.color-dot{width:32px;height:32px;border-radius:50%;border:2px solid #ddd;cursor:pointer;display:inline-block}
+.color-dot.active{border-color:#e53935;outline:2px solid #e53935;outline-offset:2px}
+.size-pill{padding:8px 16px;border:1px solid #ddd;border-radius:6px;display:inline-block;margin:4px;cursor:pointer;background:#fff;font-weight:600;min-width:48px;text-align:center}
+.size-pill.active{border:2px solid #e53935;color:#e53935;background:#fff}
+.detail-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;align-items:center;gap:4px;padding:8px 10px;border-top:1px solid #eee;z-index:60;max-width:520px;margin:auto}
+.detail-bar .mini{flex:0 0 52px;text-align:center;font-size:11px;color:#333;cursor:pointer;position:relative}
+.detail-bar .mini b{font-size:22px;display:block}
+.detail-bar .mini .cart-badge{position:absolute;top:-2px;right:8px;background:#e53935;color:#fff;font-size:10px;padding:1px 5px;border-radius:10px;font-weight:700}
+.detail-cta{flex:1;display:flex;border-radius:30px;overflow:hidden}
+.detail-cta button{flex:1;padding:14px 0;border-radius:0;font-size:16px}
+.detail-cta .add{background:#fff2e0;color:#e65100;border:2px solid #ff6d00}
+.detail-cta .order{background:#ff3d00;color:#fff}
+@media(max-width:768px){.grid{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.card img{height:200px}.detail-hero img{height:460px}}
+@media(max-width:600px){.smart-row{flex-direction:column;align-items:flex-start}.smart-row .actions{width:100%}.smart-row .actions button{flex:1}}
+@media print{body *{visibility:hidden}#receiptWrap,#receiptWrap *{visibility:visible}#receiptWrap{position:absolute;top:0;left:0;width:100%;display:block!important}*{ -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }}
+#receiptWrap{background:#fff;padding:20px;border:2px solid #111;border-radius:12px;max-width:600px;margin:20px auto}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">Duka<span>Lako</span> 👕</div>
-  <div>
+  <div class="logo" id="shopLogo">Duka<span>Lako</span> 👕</div>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
     <button onclick="showView('customer')">🛍️ Shop</button>
-    <button onclick="showView('login')">🔐 Login Staff / Admin</button>
+    <button onclick="showView('login')">🔐 Login</button>
     <button onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
   </div>
 </header>
 
-<!-- ============ CUSTOMER PANEL ============ -->
+<!-- ================= CUSTOMER ================= -->
 <div id="view-customer">
   <section style="background:#111;color:#fff;border-radius:0 0 20px 20px">
-    <h1>Nguo Kali, Bei Poa, Delivery Haraka</h1>
-    <p>✅ Refund / Change within 2 days kama imekuwa oversize / undersize &nbsp; ✅ Free Delivery Meru Town &nbsp; ✅ Free Packaging</p>
-    <p>📍 Pick Points: Nanyuki, Nakuru, Nkubu, Embu, Thika, Nairobi — bei inabadilika kulingana na point</p>
+    <div id="heroLogo" style="margin-bottom:10px"></div>
+    <h1>Quality Clothes, Fair Price, Fast Delivery</h1>
+    <p>✅ Refund / Exchange within 2 days if oversize / undersize &nbsp; ✅ Free Delivery Meru Town &nbsp; ✅ Free Packaging</p>
+    <p>📍 Pick Points: Nanyuki, Nakuru, Nkubu, Embu, Thika, Nairobi</p>
     <a href="#shop" class="btn btn-green">Buy Now ⬇️</a>
   </section>
-
   <section>
-    <h3>Filter Nguo</h3>
+    <h3>Filter Clothes</h3>
     <select id="fGender" onchange="renderProducts()"><option value="all">Gender: All</option><option>Men</option><option>Women</option><option>Unisex</option></select>
-    <select id="fAge" onchange="renderProducts()"><option value="all">Age: All</option><option>Kids 0-5</option><option>Kids 6-12</option><option>Teen 13-17</option><option>Adult 18+</option></select>
-    <select id="fType" onchange="renderProducts()"><option value="all">Type: All</option><option>T-Shirt</option><option>Dress</option><option>Jeans</option><option>Hoodie</option><option>Trouser</option><option>Shirt</option></select>
-    <input id="fSearch" placeholder="Tafuta nguo..." oninput="renderProducts()">
+    <select id="fAge" onchange="renderProducts()"><option value="all">Age: All</option><option>2yrs</option><option>4yrs</option><option>6yrs</option><option>8yrs</option><option>10yrs</option><option>12yrs</option><option>14yrs</option><option>Adult 18+</option></select>
+    <select id="fSize" onchange="renderProducts()"><option value="all">Size: All</option><option>S</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option><option>2XL</option><option>3XL</option><option>4XL</option></select>
+    <select id="fType" onchange="renderProducts()"></select>
+    <input id="fSearch" placeholder="Search clothes..." oninput="renderProducts()">
   </section>
-
   <section id="shop"><h2>All Clothes</h2><div class="grid" id="products"></div></section>
-
   <section style="background:#fff;border-radius:14px;margin:0 4%">
-    <h3>⭐ Customer Reviews</h3>
-    <div id="reviews"></div>
-    <input id="revName" placeholder="Jina lako">
+    <h3>⭐ Customer Reviews</h3><div id="reviews"></div>
+    <input id="revName" placeholder="Your name">
     <select id="revStars"><option>⭐⭐⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐</option></select>
-    <textarea id="revText" placeholder="Umeipenda nguo? Andika hapa..."></textarea>
-    <button class="btn-green" onclick="addReview()">Post Review</button>
-  </section>
-  <br>
+    <textarea id="revText" placeholder="Did you like the clothes?"></textarea>
+    <button class="btn btn-green" onclick="addReview()">Post Review</button>
+  </section><br>
 </div>
 
-<!-- ============ CART ============ -->
+<!-- ================= PRODUCT DETAIL - THIS PHOTO FORMAT FOR ALL ================= -->
+<div id="view-detail" class="hidden">
+  <div class="detail-wrap" id="detailContent"></div>
+  <div class="detail-bar" id="detailBar"></div>
+</div>
+
+<!-- CART -->
 <div id="cartBox" class="cart-box hidden">
-  <h3>Your Order</h3>
-  <div id="cartItems"></div>
+  <h3>Your Order</h3><div id="cartItems"></div>
   <p><b>Subtotal: KSh <span id="subTotal">0</span></b></p>
-  <input id="custName" placeholder="Jina lako *">
-  <input id="custPhone" placeholder="WhatsApp number e.g 2547... *">
+  <input id="custName" placeholder="Your name *">
+  <input id="custPhone" placeholder="WhatsApp e.g 2547... *">
   <select id="pickPoint" onchange="updateTotal()"></select>
-  <p>Delivery Fee: KSh <span id="delFee">0</span> | <b>Total: KSh <span id="grandTotal">0</span></b></p>
+  <p>Delivery: KSh <span id="delFee">0</span> | <b>Total: KSh <span id="grandTotal">0</span></b></p>
   <select id="payMethod"><option>M-Pesa Till</option><option>Cash on Delivery</option></select>
   <button class="btn btn-green" onclick="placeOrder()">Order via WhatsApp ✅</button>
   <button onclick="toggleCart()">Close</button>
-  <p style="font-size:13px">Lipa Till: <b id="tillNo">123456</b></p>
-  <div id="receipt" class="hidden"></div>
+  <p style="font-size:13px">Pay Till: <b id="tillNo">123456</b></p>
 </div>
+<div id="receiptWrap" class="hidden" style="margin:20px 4%"></div>
 
-<!-- ============ LOGIN ============ -->
+<!-- LOGIN + FORGOT PASSWORD -->
 <div id="view-login" class="hidden"><section style="max-width:420px;margin:auto;background:#fff;border-radius:14px">
-  <h2>Login</h2>
-  <input id="loginUser" placeholder="Username: admin / staff">
-  <input id="loginPass" type="password" placeholder="Password: admin123 / staff123">
-  <button class="btn" onclick="doLogin()">Login</button>
-  <p style="font-size:13px;margin-top:10px">Admin anaona kila kitu. Staff anaona sales tu, haoni profit.</p>
+  <div id="loginForm">
+    <h2>Login</h2>
+    <input id="loginUser" placeholder="admin / staff">
+    <div class="pass-wrap"><input id="loginPass" type="password" placeholder="Password"><button class="eye" onclick="togglePass('loginPass',this)">👁️</button></div>
+    <button class="btn" onclick="doLogin()">Login</button>
+    <p style="text-align:center;margin-top:12px"><a href="#" onclick="showForgot();return false" style="color:#2563eb;font-weight:700">Forgot Password?</a></p>
+    <p style="font-size:13px;margin-top:10px">Admin and Staff have separate panels. Staff cannot see profit.</p>
+  </div>
+  <div id="forgotForm" class="hidden">
+    <h2>🔐 Forgot Password</h2>
+    <p style="font-size:13px;color:#666">Admin: Enter username + Recovery PIN set in Settings.<br>Staff: Ask Admin to reset, or Admin can reset from Staff Management.</p>
+    <input id="forgotUser" placeholder="Username e.g admin / staff">
+    <div class="pass-wrap"><input id="forgotNewPass" type="password" placeholder="New Password"><button class="eye" onclick="togglePass('forgotNewPass',this)">👁️</button></div>
+    <input id="forgotPin" placeholder="Recovery PIN (Admin only)">
+    <button class="btn btn-green" onclick="doForgotPassword()">Reset Password</button>
+    <button onclick="showLoginForm()">← Back to Login</button>
+    <p id="forgotMsg" style="font-size:13px;margin-top:8px;color:#dc2626"></p>
+  </div>
 </section></div>
 
-<!-- ============ ADMIN / STAFF PANEL ============ -->
-<div id="view-panel" class="hidden">
-  <section>
-    <h2 id="panelTitle">Admin Panel</h2>
-    <p id="whoIs"></p>
+<!-- ================= ADMIN PANEL ================= -->
+<div id="view-admin" class="hidden">
+  <section><h2>Admin Panel</h2><p id="adminWho"></p>
     <div class="tabs">
-      <button class="active" onclick="tab('dash',this)">Dashboard</button>
-      <button onclick="tab('orders',this)">Orders</button>
-      <button onclick="tab('stock',this)">Stock / Products</button>
-      <button onclick="tab('points',this)" id="pointsTab">Pick Points</button>
-      <button onclick="tab('staff',this)" id="staffTab">Staff</button>
-      <button onclick="tab('expenses',this)" id="expensesTab">Expenses</button>
-      <button onclick="tab('audit',this)">Audit Log</button>
+      <button class="active" onclick="adminTab('dash',this)">Dashboard</button>
+      <button onclick="adminTab('orders',this)">Orders</button>
+      <button onclick="adminTab('stock',this)">Stock</button>
+      <button onclick="adminTab('points',this)">Pick Points</button>
+      <button onclick="adminTab('staff',this)">Staff Management</button>
+      <button onclick="adminTab('expenses',this)">Expenses</button>
+      <button onclick="adminTab('audit',this)">Audit Log</button>
+      <button onclick="adminTab('settings',this)">Settings</button>
     </div>
   </section>
-  <!-- DASHBOARD - ADMIN ONLY PROFIT -->
-  <section id="tab-dash">
+  <section id="atab-dash">
     <div class="kpis">
       <div class="kpi">Total Sales<br><b>KSh <span id="kSales">0</span></b></div>
       <div class="kpi">Total Stock Value<br><b>KSh <span id="kStock">0</span></b></div>
-      <div class="kpi adminOnly">Gross Profit<br><b>KSh <span id="kGross">0</span></b></div>
-      <div class="kpi adminOnly">Net Profit<br><b>KSh <span id="kNet">0</span></b></div>
-      <div class="kpi adminOnly">Expenses<br><b>KSh <span id="kExp">0</span></b></div>
-      <div class="kpi">Orders Today<br><b><span id="kOrders">0</span></b></div>
-      <div class="kpi">Low Stock Alert<br><b id="kLow">None</b></div>
-      <div class="kpi adminOnly">Progress vs Last Month<br><b id="kProgress">+0%</b><br><small>Comparison: Sales this month vs target</small></div>
-    </div>
-    <br><h3>Recent Orders</h3><div id="dashOrders"></div>
+      <div class="kpi">Gross Profit<br><b>KSh <span id="kGross">0</span></b><br><small>Sales - Buying Cost</small></div>
+      <div class="kpi">Net Profit<br><b>KSh <span id="kNet">0</span></b><br><small>Gross - Expenses</small></div>
+      <div class="kpi">Expenses<br><b>KSh <span id="kExp">0</span></b></div>
+      <div class="kpi">Orders<br><b><span id="kOrders">0</span></b></div>
+      <div class="kpi">Low Stock<br><b id="kLow">None</b></div>
+      <div class="kpi">Progress vs Target<br><b id="kProgress">0%</b></div>
+    </div><br><h3>Recent Orders</h3><div id="dashOrders"></div>
   </section>
-  <section id="tab-orders" class="hidden"><h3>All Orders</h3><div id="ordersList"></div></section>
-  <section id="tab-stock" class="hidden">
+  <section id="atab-orders" class="hidden"><h3>All Orders</h3><div id="ordersList"></div></section>
+  <section id="atab-stock" class="hidden">
     <h3>Stock / Products</h3>
-    <div id="stockAdminOnly">
-      <input id="pName" placeholder="Product name e.g Ladies Dress">
-      <select id="pType"><option>T-Shirt</option><option>Dress</option><option>Jeans</option><option>Hoodie</option><option>Trouser</option><option>Shirt</option></select>
-      <select id="pGender"><option>Men</option><option>Women</option><option>Unisex</option></select>
-      <select id="pAge"><option>Kids 0-5</option><option>Kids 6-12</option><option>Teen 13-17</option><option>Adult 18+</option></select>
-      <input id="pSize" placeholder="Sizes e.g S,M,L,XL">
-      <input id="pBuy" type="number" placeholder="Buying Price (Admin only)">
-      <input id="pSell" type="number" placeholder="Selling Price">
-      <input id="pQty" type="number" placeholder="Quantity / Stock">
-      <input id="pAlert" type="number" placeholder="Low stock alert e.g 5">
-      <input id="pImg" placeholder="Photo link / images/dress1.webp">
-      <button class="btn-green" onclick="addProduct()">+ Add Product / Update Photo</button>
+    <div style="background:#f2f7ff;padding:16px;border-radius:12px">
+      <input id="pName" placeholder="Product name e.g SXCHEN Men Clothing Classic Denim Jackets..."><select id="pType"></select>
+      <p><b>Gender:</b></p>
+      <div class="gender-check">
+        <label><input type="radio" name="pGender" value="Men"> Men</label>
+        <label><input type="radio" name="pGender" value="Women" checked> Women</label>
+        <label><input type="radio" name="pGender" value="Unisex"> Unisex</label>
+      </div>
+      <select id="pAge"><option>2yrs</option><option>4yrs</option><option>6yrs</option><option>8yrs</option><option>10yrs</option><option>12yrs</option><option>14yrs</option><option selected>Adult 18+</option></select>
+      <p><b>Available Sizes - use L,XL,2XL,3XL,4XL for jackets or S,L,XL,XXL,XXXL:</b></p>
+      <div class="size-check" id="sizeChecks">
+        <label><input type="checkbox" value="L" checked> L</label>
+        <label><input type="checkbox" value="XL" checked> XL</label>
+        <label><input type="checkbox" value="2XL" checked> 2XL</label>
+        <label><input type="checkbox" value="3XL"> 3XL</label>
+        <label><input type="checkbox" value="4XL"> 4XL</label>
+        <label><input type="checkbox" value="S"> S</label>
+        <label><input type="checkbox" value="XXXL"> XXXL</label>
+      </div>
+      <p><b>Colors (comma separated e.g Dark Blue,Black,Light Blue):</b></p>
+      <input id="pColors" placeholder="Dark Blue, Black, Light Blue">
+      <p><b>Old Price (for discount e.g 3598):</b></p>
+      <input id="pOld" type="number" placeholder="Old Price">
+      <p><b>Rating (e.g 2.2) + Reviews Count (e.g 12):</b></p>
+      <div style="display:flex;gap:8px"><input id="pRating" type="number" step="0.1" placeholder="Rating 2.2"><input id="pReviews" type="number" placeholder="Reviews 12"></div>
+      <p><b>Limited Offer Dates (e.g Dec.3rd-30th):</b></p>
+      <input id="pOffer" placeholder="Dec.3rd-30th">
+      <p><b>Upload Photos from Phone / Computer:</b></p>
+      <input type="file" id="pImages" accept="image/*" multiple onchange="handleImageUpload(this,'admin')">
+      <p style="font-size:13px;color:#666">Choose from Gallery / Camera / Files. Max 11 photos. First photo = Main photo.</p>
+      <div id="uploadPreview" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"></div>
+      <input id="pImg" placeholder="OR paste photo link - optional">
+      <input id="pBuy" type="number" placeholder="Buying Price (Admin only)"><input id="pSell" type="number" placeholder="Selling Price">
+      <input id="pQty" type="number" placeholder="Quantity"><input id="pAlert" type="number" placeholder="Low stock alert e.g 5">
+      <button class="btn btn-green" onclick="addProduct()">+ Add Product</button>
+      <button onclick="clearUpload()">Clear Photos</button>
     </div>
+    <hr><h4>Add New Category</h4><input id="newCat" placeholder="e.g Suits, Shoes"><button onclick="addCategory()">+ Add Category</button><div id="catList"></div>
     <br><div id="stockList"></div>
   </section>
-  <section id="tab-points" class="hidden">
-    <h3>Pick Points (Admin can Add / Edit / Delete)</h3>
-    <div id="pointsAdminOnly"><input id="ppName" placeholder="Pick point e.g Isiolo"><input id="ppFee" type="number" placeholder="Delivery fee"><button class="btn-green" onclick="addPoint()">+ Add Pick Point</button></div>
-    <br><div id="pointsList"></div>
+  <section id="atab-points" class="hidden">
+    <h3>Pick Points</h3>
+    <p style="color:#666;font-size:14px">Admin can Add / Edit / Delete. Customer sees the fee automatically at checkout.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <input id="ppName" placeholder="Pick point e.g Isiolo" style="flex:2;min-width:180px">
+      <input id="ppFee" type="number" placeholder="Delivery fee" style="flex:1;min-width:120px">
+      <button class="btn btn-green" onclick="addPoint()" style="flex:1;min-width:140px">+ Add Pick Point</button>
+    </div><br>
+    <div id="pointsList" class="smart-list"></div>
   </section>
-
-  <section id="tab-staff" class="hidden">
-    <h3>Staff Management (Admin Only)</h3>
-    <input id="sName" placeholder="Staff name"><input id="sUser" placeholder="Username"><input id="sPass" placeholder="Password">
-    <button class="btn-green" onclick="addStaff()">+ Add Staff</button><br><br><div id="staffList"></div>
+  <section id="atab-staff" class="hidden"><h3>Staff Management</h3>
+    <input id="sName" placeholder="Name"><input id="sUser" placeholder="Username">
+    <div class="pass-wrap"><input id="sPass" type="password" placeholder="Password"><button class="eye" onclick="togglePass('sPass',this)">👁️</button></div>
+    <label style="display:flex;gap:8px;align-items:center;background:#f2f7ff;padding:12px;border-radius:10px"><input type="checkbox" id="sCanUpload" style="width:20px;height:20px"> ✅ Allow this staff to upload clothes photos</label>
+    <button class="btn btn-green" onclick="addStaff()">+ Add Staff</button><br><br><div id="staffList" class="smart-list"></div>
+    <p style="font-size:13px;color:#666">If staff forgets password, click <b>Reset Password</b> next to their name.</p>
   </section>
-  <section id="tab-expenses" class="hidden">
-    <h3>Expenses (Admin Only)</h3>
-    <input id="eName" placeholder="Expense e.g Transport, Packaging"><input id="eAmt" type="number" placeholder="Amount">
-    <button class="btn-green" onclick="addExpense()">+ Add Expense</button><br><br><div id="expenseList"></div>
+  <section id="atab-expenses" class="hidden"><h3>Expenses</h3><input id="eName" placeholder="e.g Transport"><input id="eAmt" type="number" placeholder="Amount"><button class="btn btn-green" onclick="addExpense()">+ Add</button><br><br><div id="expenseList" class="smart-list"></div></section>
+  <section id="atab-audit" class="hidden"><h3>Audit Log - Admin + Staff</h3><div id="auditList"></div></section>
+  <section id="atab-settings" class="hidden">
+    <h3>⚙️ Shop Settings <span style="background:#dc2626;color:#fff;padding:3px 10px;border-radius:20px;font-size:12px">ADMIN ONLY</span></h3>
+    <div class="logo-box">
+      <h4>🖼️ Shop Logo - Admin Only</h4>
+      <p style="font-size:13px;color:#666">Only Admin can upload / change / remove shop logo. Staff cannot see this section.</p>
+      <div id="logoPreview" style="margin:10px 0"></div>
+      <input type="file" id="logoInput" accept="image/*" onchange="handleLogoUpload(this)">
+      <p style="font-size:13px;color:#666">Choose from Gallery / Camera / Files. Square logo works best. Logo shows on header, hero and receipt.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-green" onclick="saveLogo()">✅ Save Logo</button>
+        <button class="btn-red" onclick="removeLogo()">🗑️ Remove Logo</button>
+      </div>
+      <p id="logoMsg" style="font-size:13px;color:#16a34a;margin-top:6px"></p>
+    </div>
+    <br>
+    <p><b>Shop Name - Rename your shop:</b></p>
+    <input id="setShopName" placeholder="e.g Duka Lako, Zawadi Fashions, Meru Styles">
+    <p><b>Shipping To - shown on product page:</b></p>
+    <input id="setShipTo" placeholder="Meru, North Imenti, Nyaki West">
+    <p><b>Limited Offer Dates - shown on all products:</b></p>
+    <input id="setOffer" placeholder="Dec.3rd-30th">
+    <p><b>Till Number:</b></p><input id="setTill" placeholder="Till">
+    <p><b>Admin WhatsApp:</b></p><input id="setWhats" placeholder="Admin WhatsApp e.g 2547...">
+    <p><b>Monthly Sales Target:</b></p><input id="setTarget" type="number" placeholder="Monthly Target">
+    <hr>
+    <h4>🔐 Admin Password & Recovery</h4>
+    <p><b>Admin Username:</b></p><input id="setAdminUser" placeholder="admin">
+    <div class="pass-wrap"><input id="setAdminPass" type="password" placeholder="New Admin Password"><button class="eye" onclick="togglePass('setAdminPass',this)">👁️</button></div>
+    <div class="pass-wrap"><input id="setRecoveryPin" type="password" placeholder="Recovery PIN e.g 1234"><button class="eye" onclick="togglePass('setRecoveryPin',this)">👁️</button></div>
+    <button class="btn btn-green" onclick="saveSettings()">Save All Settings</button>
   </section>
-  <section id="tab-audit" class="hidden"><h3>Audit Log - Who Did What</h3><div id="auditList"></div></section>
-  <section><button class="btn-red" onclick="logout()">Logout</button></section>
+  <section><button class="btn btn-red" onclick="logout()">Logout</button></section>
 </div>
-<!-- FLOATING BUTTONS -->
+
+<!-- ================= STAFF PANEL ================= -->
+<div id="view-staff" class="hidden">
+  <section><h2>Staff Panel</h2><p id="staffWho"></p><p style="background:#fff3cd;padding:10px;border-radius:8px">You can update sales and view stock. You cannot see profit, buying prices, staff, expenses, or shop logo settings.</p>
+    <div class="tabs">
+      <button class="active" onclick="staffTab('sales',this)">Today's Sales</button>
+      <button onclick="staffTab('orders',this)">All Orders</button>
+      <button onclick="staffTab('stock',this)">Stock View</button>
+      <button onclick="staffTab('upload',this)">📸 Upload Photos</button>
+      <button onclick="staffTab('audit',this)">My Audit Log</button>
+    </div>
+  </section>
+  <section id="stab-sales"><h3>Today's Sales</h3><p>Total Today: <b>KSh <span id="sToday">0</span></b> | Orders Today: <b><span id="sCount">0</span></b></p><div id="staffSales"></div></section>
+  <section id="stab-orders" class="hidden"><h3>All Orders - Update Status Only</h3><div id="staffOrders"></div></section>
+  <section id="stab-stock" class="hidden"><h3>Stock - View Only</h3><div id="staffStock"></div></section>
+  <section id="stab-upload" class="hidden">
+    <h3>📸 Upload Clothes Photos</h3>
+    <div id="staffUploadAllowed">
+      <input id="staffPName" placeholder="Product name e.g Ladies Dress"><select id="staffPType"></select>
+      <p><b>Gender:</b></p>
+      <div class="gender-check"><label><input type="radio" name="staffGender" value="Men"> Men</label><label><input type="radio" name="staffGender" value="Women" checked> Women</label><label><input type="radio" name="staffGender" value="Unisex"> Unisex</label></div>
+      <p><b>Sizes:</b></p>
+      <div class="size-check"><label><input type="checkbox" value="L" class="staffSize" checked> L</label><label><input type="checkbox" value="XL" class="staffSize" checked> XL</label><label><input type="checkbox" value="2XL" class="staffSize" checked> 2XL</label><label><input type="checkbox" value="3XL" class="staffSize"> 3XL</label><label><input type="checkbox" value="4XL" class="staffSize"> 4XL</label></div>
+      <p><b>Colors:</b></p><input id="staffPColors" placeholder="Dark Blue, Black">
+      <input id="staffPSell" type="number" placeholder="Selling Price"><input id="staffPQty" type="number" placeholder="Quantity">
+      <p><b>Upload Photos from Phone / Computer:</b></p>
+      <input type="file" id="staffPImages" accept="image/*" multiple onchange="handleImageUpload(this,'staff')">
+      <div id="staffUploadPreview" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"></div>
+      <button class="btn btn-green" onclick="staffAddProduct()">+ Upload Product</button>
+    </div>
+    <div id="staffUploadDenied" class="hidden" style="background:#fee2e2;padding:15px;border-radius:10px">🔒 <b>Upload is disabled for you.</b><br>Ask Admin to turn ON "Allow this staff to upload photos".</div>
+  </section>
+  <section id="stab-audit" class="hidden"><h3>My Audit Log</h3><div id="staffAudit"></div></section>
+  <section><button class="btn btn-red" onclick="logout()">Logout</button></section>
+</div>
+
 <a href="https://wa.me/254792485344" id="waFloat" class="float">💬</a>
 <a href="#shop" id="buyFloat" class="float" onclick="showView('customer')">BUY NOW</a>
+
 <script>
-// ===== DATA - saved in browser =====
-let DB = JSON.parse(localStorage.getItem('dukaDB') || 'null') || {
-  products:[
-    {id:1,name:"Men T-Shirt",type:"T-Shirt",gender:"Men",age:"Adult 18+",sizes:"M,L,XL",buy:400,sell:800,qty:20,alert:5,img:"https://via.placeholder.com/400x400?text=T-Shirt"},
-    {id:2,name:"Ladies Dress",type:"Dress",gender:"Women",age:"Adult 18+",sizes:"S,M,L",buy:800,sell:1500,qty:12,alert:5,img:"https://via.placeholder.com/400x400?text=Dress"},
-    {id:3,name:"Kids Set",type:"T-Shirt",gender:"Unisex",age:"Kids 6-12",sizes:"4,6,8,10",buy:600,sell:1200,qty:3,alert:5,img:"https://via.placeholder.com/400x400?text=Kids"},
-  ],
-  orders:[], staff:[{name:"Mary Staff",user:"staff",pass:"staff123"}],
-  points:[{name:"Meru Town",fee:0},{name:"Nanyuki",fee:300},{name:"Nakuru",fee:500},{name:"Nkubu",fee:150},{name:"Embu",fee:400},{name:"Thika",fee:500},{name:"Nairobi",fee:500}],
-  expenses:[{name:"Packaging",amt:2000}], reviews:[{name:"Faith",stars:"⭐⭐⭐⭐⭐",text:"Nguo nzuri sana, delivery haraka Meru!"}],
-  audit:[], till:"123456", adminWhats:"254792485344"
+const COLOR_HEX={'Dark Blue':'#1e3a8a','Light Blue':'#60a5fa',Brown:'#8B4513',Black:'#111',Yellow:'#FFD700',Blue:'#2563eb',Pink:'#FF69B4',Red:'#dc2626',White:'#fff',Green:'#16a34a',Grey:'#9ca3af',Gray:'#9ca3af',Maroon:'#800000',Navy:'#1e3a8a',Cream:'#FFFDD0',Mustard:'#E1AD01',Khaki:'#C3B091',Floral:'linear-gradient(45deg,#ff69b4,#ffd700)',Purple:'#9333ea',Orange:'#f97316',Beige:'#F5F5DC'};
+function colorHex(c){return COLOR_HEX[c.trim()]||'#ddd';}
+function fmt(n){return n.toLocaleString('en-KE');}
+function starsHtml(rating){let h='';for(let i=1;i<=5;i++){h+= i<=Math.round(rating) ? '★' : '☆';}return `<span style="color:#ff6d00">${h}</span>`;}
+
+// ---------- DATA - ENGLISH ONLY ----------
+let DB=JSON.parse(localStorage.getItem('dukaDBv12')||'null')||{
+ shopName:"Duka Lako", shopLogo:"", shipTo:"Meru, North Imenti, Nyaki West", offerDates:"Dec.3rd-30th",
+ adminUser:"admin", adminPass:"admin123", recoveryPin:"1234",
+ products:[
+  {id:201,name:"SXCHEN Men Clothing Classic Denim Jackets & Coats Vintage Washed Blue Denim Outerwear Long Sleeve Lapel Collar Button-Up Jean Coat With Multi Pockets Versatile And Stylish For Office Commuting Clothes",type:"Jackets",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:700,sell:1599,old:3598,qty:15,alert:5,colors:["Dark Blue","Black","Light Blue"],rating:2.2,reviews:12,offer:"Dec.3rd-30th",img:"https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=800&q=80"},
+  {id:101,name:"Baby Outfit 2yrs - Unisex Stylish Soft Casual Set for Kids",type:"Baby Set",gender:"Unisex",age:"2yrs",sizes:"2yrs",buy:400,sell:900,old:1300,qty:15,alert:5,colors:["Blue","Pink","Yellow"],rating:4.5,reviews:18,offer:"Dec.3rd-30th",img:"https://images.milledcdn.com/2025-03-27/1_IYyi0w0cOigsn1/c9V60jkntkkp.jpeg"},
+  {id:102,name:"Baby Hoodie Set 2yrs - Unisex Warm Soft Casual Hoodie Set",type:"Baby Set",gender:"Unisex",age:"2yrs",sizes:"2yrs",buy:450,sell:950,old:1400,qty:12,alert:5,colors:["Grey","Pink","Blue"],rating:4.8,reviews:9,offer:"Dec.3rd-30th",img:"https://tinyclothingswap.com/cdn/shop/files/4_241ac8dc-6b91-4239-93a2-4477a83d2c08.png?v=1744122765&width=720"},
+  {id:103,name:"Kids Set 4yrs - Girls Stylish Soft Casual Set for Girls",type:"Kids Set",gender:"Women",age:"4yrs",sizes:"4yrs",buy:500,sell:1100,old:1600,qty:14,alert:5,colors:["Pink","Yellow","White"],rating:4.2,reviews:7,offer:"Dec.3rd-30th",img:"https://superstarsbio.com/wp-content/uploads/2025/05/A-Complete-Guide-to-Toddler-and-Baby-Dresses-with-PatPat-1.webp"},
+  {id:104,name:"Kids Outfit 4yrs - Unisex Stylish Casual Outfit for Kids",type:"Kids Set",gender:"Unisex",age:"4yrs",sizes:"4yrs",buy:550,sell:1200,old:1700,qty:10,alert:5,colors:["Blue","Green","Yellow"],rating:3.8,reviews:5,offer:"Dec.3rd-30th",img:"https://avatars.mds.yandex.net/i?id=9b5a718f56434a5deab8fd6af3609198_l-4884508-images-thumbs&n=13"},
+  {id:105,name:"Boys Shirt + Jeans 6yrs - Stylish Casual Set for Boys",type:"Kids Set",gender:"Men",age:"6yrs",sizes:"6yrs",buy:600,sell:1300,old:1900,qty:12,alert:5,colors:["Blue","Black","White"],rating:4.0,reviews:11,offer:"Dec.3rd-30th",img:"https://www.shutterstock.com/?mase_doc_id=7713588536000595405"},
+  {id:106,name:"Girls Floral Dress 8yrs - Elegant Lightweight Dress for Girls",type:"Dress",gender:"Women",age:"8yrs",sizes:"8yrs",buy:650,sell:1400,old:2000,qty:10,alert:5,colors:["Pink","Yellow","White"],rating:4.6,reviews:14,offer:"Dec.3rd-30th",img:"https://www.shutterstock.com/image-photo/1370645240"},
+  {id:107,name:"Girls Party Dress 8yrs - Elegant Party Dress for Girls",type:"Dress",gender:"Women",age:"8yrs",sizes:"8yrs",buy:700,sell:1500,old:2200,qty:8,alert:5,colors:["Pink","Red","White"],rating:4.9,reviews:20,offer:"Dec.3rd-30th",img:"https://www.shutterstock.com/image-photo/1827214037"},
+  {id:108,name:"Kids Fashion Set 10yrs - Unisex Stylish Casual Set",type:"Kids Set",gender:"Unisex",age:"10yrs",sizes:"10yrs",buy:700,sell:1500,old:2200,qty:12,alert:5,colors:["Blue","Black","Grey"],rating:3.5,reviews:6,offer:"Dec.3rd-30th",img:"https://i.pinimg.com/originals/b4/e4/cc/b4e4cc4fc6d74e1ba98fa53917aa4f5d.jpg"},
+  {id:109,name:"Girls Set 12yrs - Stylish Soft Casual Set for Girls",type:"Kids Set",gender:"Women",age:"12yrs",sizes:"12yrs",buy:750,sell:1600,old:2300,qty:10,alert:5,colors:["Pink","Purple","White"],rating:4.1,reviews:8,offer:"Dec.3rd-30th",img:"https://www.shutterstock.com/image-photo/1673246593"},
+  {id:110,name:"Teen Set 14yrs - Girls Stylish Elegant Set for Teens",type:"Teen Set",gender:"Women",age:"14yrs",sizes:"14yrs",buy:800,sell:1700,old:2500,qty:9,alert:5,colors:["Pink","Black","White"],rating:4.4,reviews:10,offer:"Dec.3rd-30th",img:"https://www.shutterstock.com/?mase_doc_id=6736838784108078519"},
+  {id:202,name:"Women's Off-Shoulder Knit Sweater Top Free Size Stylish Soft Casual Pullover Top Elegant Lightweight for Ladies",type:"Dresses",gender:"Women",age:"Adult 18+",sizes:"Free Size (Fits All)",buy:800,sell:2399,old:3500,qty:15,alert:5,colors:["Brown","Black","Yellow","Blue","Pink","Red","White"],rating:5.0,reviews:0,offer:"Dec.3rd-30th",img:"https://i5.walmartimages.com/asr/a2474c37-b022-4776-9a2c-3172e98ceede.f670f36d692b76e84cd792ee8837ce25.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF"},
+  {id:203,name:"Ladies Maxi Dress - Floral Elegant Lightweight Maxi Dress for Ladies",type:"Dresses",gender:"Women",age:"Adult 18+",sizes:"S,L,XL,XXL",buy:900,sell:2000,old:2900,qty:10,alert:5,colors:["Floral","Pink","Blue","Yellow"],rating:4.7,reviews:22,offer:"Dec.3rd-30th",img:"https://ae01.alicdn.com/kf/Sd8e7ae5717a645a88a7576ccd0ef11db4.jpeg_640x640Q90.jpeg_.webp"},
+  {id:204,name:"Ladies Top - Maroon Stylish Soft Casual Top for Ladies",type:"Tops",gender:"Women",age:"Adult 18+",sizes:"S,L,XL,XXL,XXXL",buy:400,sell:900,old:1300,qty:20,alert:5,colors:["Maroon","Black","White","Pink"],rating:4.3,reviews:15,offer:"Dec.3rd-30th",img:"https://cpimg.tistatic.com/09249730/b/4/extra-09249730.jpeg"},
+  {id:205,name:"Ladies Blouse - Floral High Neck Elegant Blouse for Ladies",type:"Blouses",gender:"Women",age:"Adult 18+",sizes:"S,L,XL,XXL",buy:500,sell:1100,old:1600,qty:18,alert:5,colors:["Floral","White","Pink","Blue"],rating:4.6,reviews:13,offer:"Dec.3rd-30th",img:"https://algobertfashion.com/wp-content/uploads/2026/02/aideen-frill-sleeve-floral-high-neck-blouse-hero-600x801.webp"},
+  {id:206,name:"Ladies Trousers - Slim Fit Elegant Trousers for Ladies",type:"Trousers",gender:"Women",age:"Adult 18+",sizes:"S,L,XL,XXL,XXXL",buy:600,sell:1400,old:2000,qty:16,alert:5,colors:["Black","Blue","Grey","Brown"],rating:4.0,reviews:9,offer:"Dec.3rd-30th",img:"https://scienceinfotech.com.np/%e0%a4%b8%e0%a5%8d%e0%a4%b2%e0%a4%bf%e0%a4%ae/"},
+  {id:207,name:"Ladies Wide Leg Trousers - White Elegant Wide Leg for Ladies",type:"Trousers",gender:"Women",age:"Adult 18+",sizes:"S,L,XL,XXL",buy:650,sell:1500,old:2200,qty:12,alert:5,colors:["White","Black","Beige"],rating:4.8,reviews:17,offer:"Dec.3rd-30th",img:"https://www.luvrufashion.com/api/shops/7f0608a8-b82c-4380-b058-d01346e178b1/commerce/storage/product/8660/1155440855372-hgdf7o2t.webp"},
+  {id:208,name:"Ladies Tracksuit - Black/Pink Stylish Casual Tracksuit for Ladies",type:"Tracksuits",gender:"Women",age:"Adult 18+",sizes:"S,L,XL,XXL,XXXL",buy:1000,sell:2200,old:3200,qty:10,alert:5,colors:["Black","Pink","Grey"],rating:4.5,reviews:19,offer:"Dec.3rd-30th",img:"https://bazarulonline.ro/images/detailed/970/IMG-20220216-WA0057.jpg"},
+  {id:209,name:"Ladies Tracksuit - Hooded Warm Soft Hooded Tracksuit for Ladies",type:"Tracksuits",gender:"Women",age:"Adult 18+",sizes:"S,L,XL,XXL",buy:1100,sell:2400,old:3500,qty:8,alert:5,colors:["Grey","Black","Pink"],rating:4.2,reviews:8,offer:"Dec.3rd-30th",img:"https://cdn.shopify.com/s/files/1/0615/0111/2481/files/Ladies_hooded_Tracksuits_4.webp?v=1693641100"},
+  {id:301,name:"Men Trousers - Khaki Chinos Stylish Casual Trousers for Men",type:"Trousers",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:700,sell:1500,old:2200,qty:15,alert:5,colors:["Khaki","Black","Grey","Blue"],rating:4.1,reviews:16,offer:"Dec.3rd-30th",img:"https://cdn.shopify.com/s/files/1/0280/1195/4276/products/product-image-1411708451.jpg?v=1590070697"},
+  {id:302,name:"Men Trousers - Grey Casual Stylish Trousers for Men",type:"Trousers",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:750,sell:1600,old:2300,qty:12,alert:5,colors:["Grey","Black","Blue"],rating:3.9,reviews:7,offer:"Dec.3rd-30th",img:"https://thestylenest.net/cdn/shop/files/22838a33-a37b-4340-9e19-e505d6713820.jpg?v=1752608695"},
+  {id:303,name:"Men Shirt - Blue Pattern Stylish Casual Shirt for Men",type:"Shirts",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:600,sell:1300,old:1900,qty:18,alert:5,colors:["Blue","White","Black"],rating:4.4,reviews:21,offer:"Dec.3rd-30th",img:"https://i.pinimg.com/originals/45/ef/13/45ef135efc175f796be7c7e2bc1bfc2c.jpg"},
+  {id:304,name:"Men Shirt - Floral Stylish Casual Shirt for Men",type:"Shirts",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:650,sell:1400,old:2000,qty:14,alert:5,colors:["Floral","Blue","White"],rating:3.7,reviews:4,offer:"Dec.3rd-30th",img:"https://i.pinimg.com/736x/65/aa/e6/65aae69cba0e506e634574f0587b7032.jpg"},
+  {id:305,name:"Men Tracksuit - Grey Hooded Warm Casual Tracksuit for Men",type:"Tracksuits",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:1100,sell:2400,old:3500,qty:10,alert:5,colors:["Grey","Black","Blue"],rating:4.6,reviews:25,offer:"Dec.3rd-30th",img:"https://thimblesports.com/admin/pimgs/3_33_2.jpg"},
+  {id:306,name:"Men Tracksuit - Black/Grey Stylish Hooded Tracksuit for Men",type:"Tracksuits",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:1200,sell:2500,old:3600,qty:8,alert:5,colors:["Black","Grey"],rating:4.3,reviews:12,offer:"Dec.3rd-30th",img:"https://mizasports.com/admin/pimgs/DS-23-105_33_2.jpg"},
+  {id:307,name:"Men Official Suit - Grey Elegant Formal Suit for Men",type:"Official Suits",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:2500,sell:5500,old:7900,qty:6,alert:3,colors:["Grey","Black","Navy"],rating:4.9,reviews:30,offer:"Dec.3rd-30th",img:"https://lh3.googleusercontent.com/zluP6dPKCmSZM8-yzwf0PWuncrIBNo7oLmEIdB2YY47zKSUx-9mrK8Y88HOgMq0wd_UEbbOVTqxaJf-ro3cpmt1rU7QE5pXfhLvPT_IbQyUDkpzb_kZYFluBKR4ZXDrPxC334icM"},
+  {id:308,name:"Men Official Suit - Navy Elegant Formal Suit for Men",type:"Official Suits",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:2600,sell:5800,old:8300,qty:5,alert:3,colors:["Navy","Black","Grey"],rating:4.8,reviews:18,offer:"Dec.3rd-30th",img:"https://www.aliuniform.com/web/userfiles/product/ManSuit/big/mensuit-281-29_UnoTk.jpg"},
+  {id:309,name:"Men Blazer - Grey Elegant Formal Blazer for Men",type:"Blazers",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:1800,sell:3800,old:5500,qty:7,alert:3,colors:["Grey","Black","Navy"],rating:4.5,reviews:11,offer:"Dec.3rd-30th",img:"https://5.imimg.com/data5/SELLER/Default/2025/12/567898899/FH/XH/LD/97678926/men-blazer-500x500.jpg"},
+  {id:310,name:"Men Blazer - Formal Grey Elegant Blazer for Men",type:"Blazers",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:2000,sell:4200,old:6000,qty:6,alert:3,colors:["Grey","Black"],rating:4.2,reviews:9,offer:"Dec.3rd-30th",img:"https://rukminim1.flixcart.com/image/800/800/xif0q/blazer/b/n/e/-original-imahz7zgphszhpg7.jpeg?q=90"},
+  {id:311,name:"Men Sweater - Mustard Cable Knit Warm Soft Sweater for Men",type:"Sweaters",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:800,sell:1700,old:2500,qty:12,alert:5,colors:["Mustard","Cream","Grey"],rating:4.7,reviews:14,offer:"Dec.3rd-30th",img:"https://static.hzpdex.com/5d014904-bb0a-48f9-aaec-31d90940779f.png"},
+  {id:312,name:"Men Sweater - Cream Cable Knit Warm Soft Sweater for Men",type:"Sweaters",gender:"Men",age:"Adult 18+",sizes:"L,XL,2XL,3XL",buy:850,sell:1800,old:2600,qty:10,alert:5,colors:["Cream","White","Grey"],rating:4.4,reviews:10,offer:"Dec.3rd-30th",img:"https://assets.myntassets.com/dpr_1.5,q_60,w_400,c_limit,fl_progressive/assets/images/15654426/2021/10/6/7e0abdfc-0430-46d5-af8b-e34e79ffcbd41633502377365-Computerised-Jacquard-Sweater-6701633502376814-1.jpg"}
+ ],
+ categories:["Baby Set","Kids Set","Teen Set","Dress","Dresses","Tops","Blouses","Trousers","Tracksuits","Shirts","Official Suits","Blazers","Sweaters","Jackets"],
+ orders:[], staff:[{name:"Mary Staff",user:"staff",pass:"staff123",canUpload:false}],
+ points:[{name:"Meru Town",fee:0},{name:"Nanyuki",fee:300},{name:"Nakuru",fee:500},{name:"Nkubu",fee:150},{name:"Embu",fee:400},{name:"Thika",fee:500},{name:"Nairobi",fee:500}],
+ expenses:[{name:"Packaging",amt:2000}], reviews:[{name:"Faith",stars:"⭐⭐⭐⭐⭐",text:"Great clothes, fast delivery in Meru!"}],
+ audit:[], till:"123456", adminWhats:"254792485344", target:50000
 };
-let cart=[], currentUser=null, currentRole=null;
-function save(){ localStorage.setItem('dukaDB', JSON.stringify(DB)); }
-function log(msg){ DB.audit.unshift({who:currentUser||'Customer',msg,time:new Date().toLocaleString()}); save(); }
-// ===== CUSTOMER =====
-function showView(v){
-  ['customer','login','panel'].forEach(x=>document.getElementById('view-'+x).classList.add('hidden'));
-  document.getElementById('view-'+v).classList.remove('hidden');
-  if(v==='customer') renderProducts();
+let cart=[], currentUser=null, currentRole=null, uploadedImages=[], staffUploadedImages=[], pendingLogo="";
+let detailState={id:null, imgIndex:0, color:0, size:"", tab:"Product"};
+function save(){localStorage.setItem('dukaDBv12',JSON.stringify(DB))}
+function log(msg){DB.audit.unshift({who:currentUser||'Customer',role:currentRole||'customer',msg,time:new Date().toLocaleString()});save();}
+function showView(v){['customer','login','admin','staff','detail'].forEach(x=>document.getElementById('view-'+x).classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');if(v==='customer')renderProducts();window.scrollTo(0,0);}
+function applyShopName(){
+  const name=DB.shopName||"Duka Lako";
+  const logoHtml=DB.shopLogo?`<img src="${DB.shopLogo}" alt="logo">`:'';
+  document.getElementById('shopLogo').innerHTML=logoHtml+name+' 👕';
+  document.getElementById('heroLogo').innerHTML=DB.shopLogo?`<img src="${DB.shopLogo}" style="width:80px;height:80px;object-fit:cover;border-radius:50%;border:3px solid #25D366">`:'';
+  document.title=name+' | Clothes Ordering System';
 }
+function handleLogoUpload(input){
+  if(currentRole!=='admin'){alert('Only Admin can upload shop logo.'); input.value=''; return;}
+  const file=input.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const canvas=document.createElement('canvas'); const maxW=400; const scale=Math.min(1,maxW/img.width);
+      canvas.width=img.width*scale; canvas.height=img.height*scale;
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      pendingLogo=canvas.toDataURL('image/png',0.9);
+      document.getElementById('logoPreview').innerHTML=`<img src="${pendingLogo}" width="100" style="border-radius:12px;border:2px solid #25D366"><br><small>Preview - Click Save Logo to apply</small>`;
+      document.getElementById('logoMsg').innerText='Preview ready - click Save Logo';
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function saveLogo(){
+  if(currentRole!=='admin'){alert('Only Admin can save shop logo.'); return;}
+  if(!pendingLogo){alert('Choose a logo photo first from Gallery / Camera / Files.'); return;}
+  DB.shopLogo=pendingLogo; pendingLogo="";
+  save(); applyShopName(); refreshAdmin();
+  document.getElementById('logoMsg').innerText='✅ Shop logo saved! It now shows on header, hero and receipt.';
+  log('Admin uploaded new shop logo');
+}
+function removeLogo(){
+  if(currentRole!=='admin'){alert('Only Admin can remove shop logo.'); return;}
+  if(!confirm('Remove shop logo?')) return;
+  DB.shopLogo=""; pendingLogo=""; save(); applyShopName(); refreshAdmin(); log('Admin removed shop logo');
+}
+function togglePass(inputId,btn){const inp=document.getElementById(inputId);const show=inp.type==='password';inp.type=show?'text':'password';btn.innerText=show?'🙈':'👁️';}
+function showForgot(){document.getElementById('loginForm').classList.add('hidden');document.getElementById('forgotForm').classList.remove('hidden');}
+function showLoginForm(){document.getElementById('forgotForm').classList.add('hidden');document.getElementById('loginForm').classList.remove('hidden');document.getElementById('forgotMsg').innerText='';}
+function doForgotPassword(){
+  const user=document.getElementById('forgotUser').value.trim();
+  const newPass=document.getElementById('forgotNewPass').value.trim();
+  const pin=document.getElementById('forgotPin').value.trim();
+  const msg=document.getElementById('forgotMsg');
+  if(!user||!newPass){msg.innerText='Enter username and new password.';return;}
+  if(user===DB.adminUser){
+    if(pin!==DB.recoveryPin){msg.innerText='Wrong Recovery PIN. Check Settings (default PIN is 1234).';return;}
+    DB.adminPass=newPass; save(); msg.style.color='#16a34a'; msg.innerText='✅ Admin password reset! Go back and login with new password.'; log('Admin password reset via Recovery PIN'); return;
+  }
+  const s=DB.staff.find(x=>x.user===user);
+  if(s){msg.innerText='Staff password can only be reset by Admin. Ask Admin to click Reset Password in Staff Management.';return;}
+  msg.innerText='Username not found.';
+}
+function resetStaffPassword(i){
+  const newPass=prompt('Enter new password for '+DB.staff[i].name+':');
+  if(!newPass) return;
+  DB.staff[i].pass=newPass; save(); log('Admin reset password for staff '+DB.staff[i].name); refreshAdmin(); alert('✅ Password reset for '+DB.staff[i].name+' to: '+newPass);
+}
+function statusColor(s){if(s==='Paid')return '#d1fae5';if(s==='Delivered')return '#dbeafe';if(s==='Returned')return '#fee2e2';return '#fef3c7';}
+function statusSelect(o){return `<select class="status-select" style="background:${statusColor(o.status)}" onchange="updateOrderStatus(${o.id},this.value)"><option value="Unpaid" ${o.status==='Unpaid'?'selected':''}>🔴 Unpaid</option><option value="Paid" ${o.status==='Paid'?'selected':''}>🟢 Paid</option><option value="Delivered" ${o.status==='Delivered'?'selected':''}>✅ Delivered</option><option value="Returned" ${o.status==='Returned'?'selected':''}>↩️ Returned</option></select>`;}
+function updateOrderStatus(id,s){const o=DB.orders.find(x=>x.id===id);const old=o.status;o.status=s;log(`Changed order #${id} from ${old} to ${s}`);save();refreshAdmin();refreshStaff();}
+function orderCard(o,showReceipt=true){return `<div class="order-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b>Order #${o.id}</b><br><small>${o.date}</small><br><b>${o.customer}</b> - ${o.phone}</div><div style="text-align:right"><b>KSh ${o.total}</b><br><small>${o.pay} • ${o.point}</small></div></div><p style="white-space:pre-line;margin:10px 0;font-size:14px">${o.items}</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${statusSelect(o)}${showReceipt?`<button onclick="printReceipt(${o.id})">🧾 Receipt</button>`:''}</div></div>`;}
+function getOld(p){return p.old||Math.round(p.sell/0.69);}
+function getOff(p){const old=getOld(p);return Math.round((1-p.sell/old)*100);}
+function getRating(p){return p.rating!=null?p.rating:4.5;}
+function getReviews(p){return p.reviews!=null?p.reviews:0;}
 function renderProducts(){
-  const g=document.getElementById('fGender').value, a=document.getElementById('fAge').value, t=document.getElementById('fType').value, s=(document.getElementById('fSearch').value||'').toLowerCase();
-  document.getElementById('products').innerHTML = DB.products.filter(p=>
-    (g==='all'||p.gender===g)&&(a==='all'||p.age===a)&&(t==='all'||p.type===t)&&p.name.toLowerCase().includes(s)
-  ).map(p=>`
-    <div class="card">
-      <img src="${p.img}" loading="lazy" alt="${p.name}">
-      <h3>${p.name}</h3><p>${p.type} • ${p.gender} • ${p.age}</p><p>Sizes: ${p.sizes}</p>
-      <p><b>KSh ${p.sell}</b> ${p.qty<=p.alert?'<span class="badge">Low Stock: '+p.qty+' left</span>':'<span class="badge">In Stock: '+p.qty+'</span>'}</p>
-      <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
-    </div>`).join('') || 'Hakuna nguo inayolingana.';
-  document.getElementById('reviews').innerHTML = DB.reviews.map(r=>`<p><b>${r.name}</b> ${r.stars}<br>${r.text}</p><hr>`).join('');
-  const pp=document.getElementById('pickPoint'); pp.innerHTML=DB.points.map(p=>`<option value="${p.fee}">${p.name} - KSh ${p.fee}</option>`).join('');
-  document.getElementById('tillNo').innerText=DB.till; updateTotal();
+ const g=document.getElementById('fGender').value,a=document.getElementById('fAge').value,sz=document.getElementById('fSize').value,t=document.getElementById('fType').value,s=(document.getElementById('fSearch').value||'').toLowerCase();
+ document.getElementById('fType').innerHTML='<option value="all">Type: All</option>'+DB.categories.map(c=>`<option>${c}</option>`).join('');if(t)document.getElementById('fType').value=t;
+ document.getElementById('products').innerHTML=DB.products.filter(p=>(g==='all'||p.gender===g)&&(a==='all'||p.age===a)&&(sz==='all'||p.sizes.split(',').includes(sz))&&(t==='all'||!t||p.type===t)&&p.name.toLowerCase().includes(s)).map(p=>`
+  <div class="card" onclick="openDetail(${p.id})"><img src="${p.img}" loading="lazy" alt="${p.name}"><div style="color:#e53935;font-weight:800;font-size:20px">KSh ${fmt(p.sell)} <span style="color:#999;font-size:13px;text-decoration:line-through;font-weight:400">KSh ${fmt(getOld(p))}</span> <span style="font-size:13px">(-${getOff(p)}%)</span></div><h3 style="font-size:15px;line-height:1.4">${p.name}</h3><p style="font-size:13px;color:#666">${starsHtml(getRating(p))} ${getRating(p).toFixed(1)} | Reviews(${getReviews(p)})</p><p style="font-size:13px;color:#666">Color: ${(p.colors||["Dark Blue"])[0]} / Size: ${p.sizes.split(',')[0]}</p><p>${p.qty<=p.alert?'<span class="badge">⚠️ Low: '+p.qty+' left</span>':'<span class="badge">In Stock: '+p.qty+'</span>'}</p><button class="btn" onclick="event.stopPropagation();openDetail(${p.id})">View Product →</button></div>`).join('')||'No clothes found.';
+ document.getElementById('reviews').innerHTML=DB.reviews.map(r=>`<p><b>${r.name}</b> ${r.stars}<br>${r.text}</p><hr>`).join('');
+ document.getElementById('pickPoint').innerHTML=DB.points.map(p=>`<option value="${p.fee}">${p.name} - KSh ${p.fee}</option>`).join('');
+ document.getElementById('tillNo').innerText=DB.till;updateTotal();
 }
-function addToCart(id){ const p=DB.products.find(x=>x.id===id); if(p.qty<=0) return alert('Out of stock'); cart.push(p); document.getElementById('cartCount').innerText=cart.length; toggleCart(true); }
-function toggleCart(open){ const b=document.getElementById('cartBox'); if(open) b.classList.remove('hidden'); else b.classList.toggle('hidden'); let t=0, h=''; cart.forEach((p,i)=>{t+=p.sell; h+=`<p>${p.name} - KSh ${p.sell} <button onclick="cart.splice(${i},1);document.getElementById('cartCount').innerText=cart.length;toggleCart(true)">X</button></p>`}); document.getElementById('cartItems').innerHTML=h||'Cart iko tupu'; document.getElementById('subTotal').innerText=t; updateTotal(); }
-function updateTotal(){ const fee=+document.getElementById('pickPoint').value||0; const sub=+document.getElementById('subTotal').innerText||0; document.getElementById('delFee').innerText=fee; document.getElementById('grandTotal').innerText=sub+fee; }
+function openDetail(id){
+  const p=DB.products.find(x=>x.id===id); if(!p) return;
+  const sizes=p.sizes.split(',').map(s=>s.trim());
+  detailState={id:id, imgIndex:0, color:0, size:sizes.includes('2XL')?'2XL':sizes[0], tab:"Product"};
+  renderDetail();
+  showView('detail');
+}
+function renderDetail(){
+  const p=DB.products.find(x=>x.id===detailState.id); if(!p) return;
+  const gallery=p.gallery&&p.gallery.length?p.gallery:[p.img];
+  // Pad gallery to look like 1/11 if only 1 photo - reuse main photo with different crops via same image
+  const displayGallery=gallery.length>=2?gallery:Array(11).fill(p.img);
+  const colors=p.colors||["Dark Blue"];
+  const sizes=p.sizes.split(',').map(s=>s.trim());
+  const old=getOld(p), off=getOff(p);
+  const img=displayGallery[detailState.imgIndex]||p.img;
+  const offer=p.offer||DB.offerDates||"Dec.3rd-30th";
+  const desc = detailState.tab==='Reviews' ? `<div class="detail-box"><h3>Reviews (${getReviews(p)})</h3><p>${starsHtml(getRating(p))} ${getRating(p).toFixed(1)}<br>${getReviews(p)? 'Customers reviewed this product.' : 'No reviews yet. Be the first to review!'}</p><input id="dRevName" placeholder="Your name"><textarea id="dRevText" placeholder="Write review..."></textarea><button class="btn btn-green" onclick="addDetailReview(${p.id})">Post Review</button></div>`
+  : detailState.tab==='Description' ? `<div class="detail-box"><h3>Description</h3><p>${p.name}. Soft, stylish, elegant and lightweight. Perfect for casual and office commuting. ✅ Free Packaging ✅ Refund / Exchange within 2 days if size does not fit.</p><p><b>Gender:</b> ${p.gender} | <b>Age:</b> ${p.age} | <b>Type:</b> ${p.type} | <b>Colors:</b> ${colors.join(', ')}</p></div>`
+  : detailState.tab==='Recommend' ? `<div class="detail-box"><h3>You May Also Like</h3><div class="grid" style="grid-template-columns:1fr 1fr">${DB.products.filter(x=>x.id!==p.id&&x.type===p.type).slice(0,4).map(x=>`<div class="card" onclick="openDetail(${x.id})"><img src="${x.img}" style="height:140px"><p style="color:#e53935;font-weight:800">KSh ${fmt(x.sell)}</p><p style="font-size:13px">${x.name.slice(0,40)}...</p></div>`).join('')||'<p>No recommendations yet.</p>'}</div></div>`
+  : `<div class="limited-banner"><b>Limited Offer</b><span>${offer}</span></div>
+     <div class="detail-price"><div><span class="now">KSh ${fmt(p.sell)}</span><span class="was">KSh ${fmt(old)}</span><span class="off">(-${off}%)</span></div><div class="detail-title">${p.name}</div><div class="detail-rating"><span>${starsHtml(getRating(p))} ${getRating(p).toFixed(1)} | Reviews(${getReviews(p)})</span><span>›</span></div></div>
+     <div class="detail-box"><div style="display:flex;justify-content:space-between;align-items:center"><b>Color: ${colors[detailState.color]} / Size: ${detailState.size}</b><span style="color:#999">›</span></div><br><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${displayGallery.slice(0,4).map((g,i)=>`<img src="${g}" class="color-thumb ${i===detailState.imgIndex?'active':''}" onclick="detailState.imgIndex=${i};renderDetail()">`).join('')}<span style="font-size:13px;color:#666">${colors.length} Colors</span></div><br><div style="display:flex;gap:6px;flex-wrap:wrap">${colors.map((c,i)=>`<span class="color-dot ${i===detailState.color?'active':''}" style="background:${colorHex(c)}" title="${c}" onclick="detailState.color=${i};renderDetail()"></span>`).join('')}</div><p style="font-size:13px;color:#666;margin-top:6px">Tap a color dot to select: ${colors.join(', ')}</p><br><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">${sizes.map(s=>`<span class="size-pill ${s===detailState.size?'active':''}" onclick="detailState.size='${s}';renderDetail()">${s}</span>`).join('')}<span style="font-size:13px;color:#666">${sizes.length} Size</span></div><p style="font-size:13px;color:#666;margin-top:8px">Stock: ${p.qty} ${p.qty<=p.alert?'⚠️ Low stock':''}</p></div>
+     <div class="detail-box" style="display:flex;justify-content:space-between"><b>Shipping to</b><span>${DB.shipTo||'Meru, North Imenti, Nyaki West'} ›</span></div>
+     <div class="detail-box"><b>✅ Free Packaging</b><br>✅ Refund / Exchange within 2 days if oversize / undersize<br>✅ Free Delivery Meru Town<br>📍 Pick Points: ${DB.points.map(x=>x.name).join(', ')}</div>`;
+  document.getElementById('detailContent').innerHTML=`
+  <div class="detail-hero">
+    <img src="${img}" onclick="detailState.imgIndex=(detailState.imgIndex+1)%displayGallery.length;renderDetail()">
+    <div class="back" onclick="showView('customer')">‹</div>
+    <div class="topicons"><span onclick="navigator.share?navigator.share({title:'${p.name}',text:'Check this: ${p.name} - KSh ${p.sell}'}):alert('Share link copied')">↗</span><span>🔍</span><span onclick="this.innerText=this.innerText==='♡'?'♥':'♡'">♡</span><span>⋯</span></div>
+    <div class="tabs-top"><span class="${detailState.tab==='Product'?'active':''}" onclick="detailState.tab='Product';renderDetail()">Product</span><span class="${detailState.tab==='Reviews'?'active':''}" onclick="detailState.tab='Reviews';renderDetail()">Reviews</span><span class="${detailState.tab==='Description'?'active':''}" onclick="detailState.tab='Description';renderDetail()">Description</span><span class="${detailState.tab==='Recommend'?'active':''}" onclick="detailState.tab='Recommend';renderDetail()">Recommend</span></div>
+    <div class="play" onclick="detailState.imgIndex=(detailState.imgIndex+1)%displayGallery.length;renderDetail()">▶</div>
+    <div class="counter">${detailState.imgIndex+1}/${displayGallery.length}</div>
+  </div>
+  ${desc}`;
+  const cartQty=cart.reduce((a,c)=>a+c.qty,0);
+  document.getElementById('detailBar').innerHTML=`
+    <div class="mini" onclick="window.open('https://wa.me/${DB.adminWhats}?text=${encodeURIComponent('Hi '+(DB.shopName||'Duka Lako')+'! I have a question about '+p.name)}','_blank')"><b>💬</b>Chat</div>
+    <div class="mini" onclick="showView('customer')"><b>🏪</b>Store</div>
+    <div class="mini" onclick="toggleCart(true)"><b>🛒</b>${cartQty?`<span class="cart-badge">${cartQty}</span>`:''}Cart</div>
+    <div class="detail-cta"><button class="add" onclick="addToCartFromDetail()">Add To Cart</button><button class="order" onclick="orderNowFromDetail()">Order Now</button></div>`;
+}
+function addDetailReview(id){const p=DB.products.find(x=>x.id===id);const t=document.getElementById('dRevText').value;if(!t)return alert('Write review');p.reviews=(p.reviews||0)+1;DB.reviews.unshift({name:document.getElementById('dRevName').value||'Customer',stars:'⭐⭐⭐⭐⭐',text:t});save();renderDetail();}
+function addToCartFromDetail(){
+  const p=DB.products.find(x=>x.id===detailState.id); if(p.qty<=0) return alert('Out of stock');
+  const color=(p.colors||["Dark Blue"])[detailState.color]; const size=detailState.size;
+  const f=cart.find(c=>c.id===p.id&&c.size===size&&c.color===color);
+  if(f) f.qty++; else cart.push({id:p.id,name:p.name+' ('+color+')',sell:p.sell,buy:p.buy,size:size,color:color,qty:1});
+  document.getElementById('cartCount').innerText=cart.reduce((a,c)=>a+c.qty,0); toggleCart(true);
+}
+function orderNowFromDetail(){addToCartFromDetail(); toggleCart(true);}
+function showGallery(id){openDetail(id);}
+function addToCart(id){const p=DB.products.find(x=>x.id===id);if(p.qty<=0)return alert('Out of stock');const size=p.sizes.split(',')[0].trim();const color=(p.colors||["Dark Blue"])[0];const f=cart.find(c=>c.id===id&&c.size===size);if(f)f.qty++;else cart.push({id:p.id,name:p.name+' ('+color+')',sell:p.sell,buy:p.buy,size,qty:1,color:color});document.getElementById('cartCount').innerText=cart.reduce((a,c)=>a+c.qty,0);toggleCart(true);}
+function toggleCart(open){const b=document.getElementById('cartBox');if(open)b.classList.remove('hidden');else b.classList.toggle('hidden');let t=0,h='';cart.forEach((c,i)=>{t+=c.sell*c.qty;h+=`<p>${c.name} (${c.size}${c.color?' - '+c.color:''}) - KSh ${c.sell} x ${c.qty} = KSh ${c.sell*c.qty} <button onclick="cart[${i}].qty++;toggleCart(true)">+</button> <button onclick="cart[${i}].qty--;if(cart[${i}].qty<=0)cart.splice(${i},1);toggleCart(true)">-</button></p>`;});document.getElementById('cartItems').innerHTML=h||'Cart is empty';document.getElementById('subTotal').innerText=t;document.getElementById('cartCount').innerText=cart.reduce((a,c)=>a+c.qty,0);updateTotal();}
+function updateTotal(){const fee=+document.getElementById('pickPoint').value||0;const sub=+document.getElementById('subTotal').innerText||0;document.getElementById('delFee').innerText=fee;document.getElementById('grandTotal').innerText=sub+fee;}
 function placeOrder(){
-  if(!cart.length) return alert('Cart iko tupu');
-  const name=document.getElementById('custName').value||'Customer', phone=document.getElementById('custPhone').value;
-  if(!phone) return alert('Weka WhatsApp number yako');
-  const point=document.getElementById('pickPoint').selectedOptions[0].text, fee=+document.getElementById('pickPoint').value;
-  let sub=0; cart.forEach(p=>{sub+=p.sell; p.qty--;});
-  const total=sub+fee, pay=document.getElementById('payMethod').value;
-  const order={id:Date.now(),customer:name,phone,items:cart.map(p=>p.name).join(', '),sub,fee,total,pay,point,status:'New',date:new Date().toLocaleString()};
-  DB.orders.unshift(order); log('New order: '+order.items+' - KSh '+total+' by '+name); save();
-
-  // 1. ALERT TO ADMIN WHATSAPP
-  const adminMsg=`🔔 NEW ORDER!%0A%0ACustomer: ${name}%0APhone: ${phone}%0AItems: ${order.items}%0APick Point: ${point}%0APayment: ${pay}%0ATotal: KSh ${total}`;
-  window.open(`https://wa.me/${DB.adminWhats}?text=${adminMsg}`,'_blank');
-
-  // 2. AUTO THANK YOU TO CUSTOMER WHATSAPP
-  setTimeout(()=>{
-    const thanks=`Hi ${name}! Asante sana kwa ku-order na Duka Lako 🙏%0A%0AOrder yako: ${order.items}%0ATotal: KSh ${total} (Delivery: KSh ${fee} - ${point})%0A%0A✅ Free Packaging%0A✅ Refund / Change within 2 days kama size haikufaa%0A%0ATutakutumia update ya delivery. Asante!`;
-    window.open(`https://wa.me/${phone}?text=${thanks}`,'_blank');
-  },800);
-
-  // 3. COLOURED RECEIPT - PRINT via WhatsApp / Bluetooth / Normal
-  const r=document.getElementById('receipt'); r.classList.remove('hidden');
-  r.innerHTML=`<div style="background:#111;color:#fff;padding:15px;text-align:center"><h2>DUKA LAKO 👕</h2><p>Meru Town | Till ${DB.till}</p></div><p><b>Receipt #${order.id}</b><br>Customer: ${name}<br>Date: ${order.date}<br>Pick Point: ${point}</p><hr>${cart.map(p=>`<p>${p.name} - KSh ${p.sell}</p>`).join('')}<hr><p>Subtotal: KSh ${sub}<br>Delivery: KSh ${fee}<br><b>Total: KSh ${total}</b><br>Payment: ${pay}</p><p>✅ Free Packaging | ✅ Change within 2 days</p><button class="btn" onclick="window.print()">🖨️ Print / Save PDF / Share via Bluetooth / WhatsApp</button>`;
-  cart=[]; document.getElementById('cartCount').innerText=0; renderProducts(); refreshPanel();
-  alert('Order imetumwa! Admin amepata alert, na wewe utapata Thank You kwa WhatsApp. Receipt iko hapa chini - print au share.');
+ if(!cart.length)return alert('Cart is empty');
+ const name=document.getElementById('custName').value||'Customer',phone=document.getElementById('custPhone').value;if(!phone)return alert('Enter your WhatsApp number');
+ const point=document.getElementById('pickPoint').selectedOptions[0].text,fee=+document.getElementById('pickPoint').value;
+ let sub=0,cost=0;cart.forEach(c=>{sub+=c.sell*c.qty;cost+=c.buy*c.qty;const p=DB.products.find(x=>x.id===c.id);if(p)p.qty-=c.qty;});
+ const total=sub+fee,pay=document.getElementById('payMethod').value;
+ const itemsText=cart.map(c=>`${c.name} (Size ${c.size}${c.color?' - '+c.color:''}) x${c.qty} - KSh ${c.sell*c.qty}`).join('\n');
+ const order={id:Date.now(),customer:name,phone,items:itemsText,sub,fee,total,cost,pay,point,status:'Unpaid',date:new Date().toLocaleString()};
+ DB.orders.unshift(order);log('New order: KSh '+total+' by '+name);save();
+ window.open(`https://wa.me/${DB.adminWhats}?text=${encodeURIComponent('🔔 NEW ORDER - '+(DB.shopName||'Duka Lako')+'\n\nCustomer: '+name+'\nPhone: '+phone+'\nItems:\n'+itemsText+'\nPick Point: '+point+'\nPayment: '+pay+'\nTotal: KSh '+total)}`,'_blank');
+ setTimeout(()=>{window.open(`https://wa.me/${phone}?text=${encodeURIComponent('Hi '+name+'! Thank you for ordering with '+(DB.shopName||'Duka Lako')+' 🙏\n\nYour order:\n'+itemsText+'\n\nTotal: KSh '+total+' (Delivery: KSh '+fee+' - '+point+')\n\n✅ Free Packaging\n✅ Refund / Exchange within 2 days if size does not fit')}`,'_blank');},800);
+ const r=document.getElementById('receiptWrap');r.classList.remove('hidden');
+ r.innerHTML=`<div style="background:#111;color:#fff;padding:15px;text-align:center">${DB.shopLogo?`<img src="${DB.shopLogo}" style="width:60px;height:60px;object-fit:cover;border-radius:50%;border:2px solid #25D366"><br>`:''}<h2>${DB.shopName||'DUKA LAKO'} 👕</h2><p>Meru Town | Till ${DB.till}</p></div><p><b>Receipt #${order.id}</b><br>Customer: ${name} - ${phone}<br>Date: ${order.date}<br>Pick Point: ${point}</p><hr>${cart.map(c=>`<p>${c.name} (Size ${c.size}) x${c.qty} - KSh ${c.sell*c.qty}</p>`).join('')}<hr><p>Subtotal: KSh ${sub}<br>Delivery: KSh ${fee}<br><b>Total: KSh ${total}</b><br>Payment: ${pay}</p><p>✅ Free Packaging | ✅ Change within 2 days</p><button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button> <button class="btn btn-green" onclick="shareReceiptWhatsApp(${order.id})">💬 WhatsApp</button> <button class="btn btn-blue" onclick="shareReceiptBluetooth(${order.id})">📤 Share / Bluetooth</button> <button onclick="document.getElementById('receiptWrap').classList.add('hidden')">Close</button>`;
+ cart=[];document.getElementById('cartCount').innerText=0;renderProducts();refreshAdmin();refreshStaff();toggleCart(false);
 }
-function addReview(){ const n=document.getElementById('revName').value||'Customer', t=document.getElementById('revText').value; if(!t) return alert('Andika review'); DB.reviews.unshift({name:n,stars:document.getElementById('revStars').value,text:t}); save(); renderProducts(); }
-
-// ===== LOGIN / ROLES =====
-function doLogin(){
-  const u=document.getElementById('loginUser').value, p=document.getElementById('loginPass').value;
-  if(u==='admin'&&p==='admin123'){ currentUser='Admin'; currentRole='admin'; }
-  else { const s=DB.staff.find(x=>x.user===u&&x.pass===p); if(s){currentUser=s.name; currentRole='staff';} else return alert('Wrong login'); }
-  log('Logged in as '+currentRole); showView('panel'); refreshPanel();
+function addReview(){const n=document.getElementById('revName').value||'Customer',t=document.getElementById('revText').value;if(!t)return alert('Write a review');DB.reviews.unshift({name:n,stars:document.getElementById('revStars').value,text:t});save();renderProducts();}
+function doLogin(){const u=document.getElementById('loginUser').value,p=document.getElementById('loginPass').value;if(u===DB.adminUser&&p===DB.adminPass){currentUser='Admin';currentRole='admin';log('Admin logged in');showView('admin');refreshAdmin();}else{const s=DB.staff.find(x=>x.user===u&&x.pass===p);if(s){currentUser=s.name;currentRole='staff';log('Staff logged in');showView('staff');refreshStaff();}else return alert('Wrong login');}}
+function logout(){log('Logged out');currentUser=null;currentRole=null;showView('customer');}
+function adminTab(name,btn){document.querySelectorAll('#view-admin .tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['dash','orders','stock','points','staff','expenses','audit','settings'].forEach(t=>document.getElementById('atab-'+t).classList.add('hidden'));document.getElementById('atab-'+name).classList.remove('hidden');}
+function staffTab(name,btn){document.querySelectorAll('#view-staff .tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['sales','orders','stock','upload','audit'].forEach(t=>document.getElementById('stab-'+t).classList.add('hidden'));document.getElementById('stab-'+name).classList.remove('hidden');}
+function refreshAdmin(){
+ document.getElementById('adminWho').innerText='Logged in as: Admin - '+(DB.shopName||'Duka Lako');
+ const sales=DB.orders.reduce((a,o)=>a+o.total,0),stockVal=DB.products.reduce((a,p)=>a+p.qty*p.sell,0),cost=DB.orders.reduce((a,o)=>a+(o.cost||0),0),gross=sales-cost,exp=DB.expenses.reduce((a,e)=>a+e.amt,0),net=gross-exp;
+ document.getElementById('kSales').innerText=sales;document.getElementById('kStock').innerText=stockVal;document.getElementById('kGross').innerText=gross;document.getElementById('kNet').innerText=net;document.getElementById('kExp').innerText=exp;document.getElementById('kOrders').innerText=DB.orders.length;
+ document.getElementById('kLow').innerText=DB.products.filter(p=>p.qty<=p.alert).map(p=>p.name).join(', ')||'None';
+ document.getElementById('kProgress').innerText=Math.min(100,Math.round(sales/DB.target*100))+'% of KSh '+DB.target;
+ const html=`<div class="smart-list">${DB.orders.map(o=>orderCard(o)).join('')||'<p>No orders yet.</p>'}</div>`;
+ document.getElementById('dashOrders').innerHTML=html;document.getElementById('ordersList').innerHTML=html;
+ document.getElementById('pType').innerHTML=DB.categories.map(c=>`<option>${c}</option>`).join('');
+ document.getElementById('stockList').innerHTML=`<table><tr><th>Photo / Name</th><th>Type / Gender / Age</th><th>Buying</th><th>Selling / Old</th><th>Colors / Rating</th><th>Stock</th><th>Action</th></tr>`+DB.products.map(p=>`<tr><td><img src="${p.img}" width="60" style="cursor:pointer" onclick="openDetail(${p.id})"><br>${p.name}${p.uploadedBy?`<br><small>📸 By ${p.uploadedBy}${p.needsReview?' ⚠️ Needs Buying Price':''}</small>`:''}</td><td>${p.type} / ${p.gender} / ${p.age}<br>Sizes: ${p.sizes}</td><td>KSh ${p.buy}</td><td>KSh ${p.sell}<br><small style="text-decoration:line-through;color:#999">KSh ${getOld(p)} (-${getOff(p)}%)</small></td><td>${(p.colors||[]).join(', ')}<br>${starsHtml(getRating(p))} ${getRating(p)} (${getReviews(p)})</td><td>${p.qty} ${p.qty<=p.alert?'⚠️ LOW':''}</td><td><button onclick="editProduct(${p.id})">Edit Price / Old / Rating / Colors / Sizes</button> <button onclick="openDetail(${p.id})">View Like Customer</button> <button class="btn-red" onclick="deleteProduct(${p.id})">Delete</button></td></tr>`).join('')+'</table>';
+ document.getElementById('catList').innerHTML=DB.categories.map((c,i)=>`<p>${c} <button class="btn-red" onclick="DB.categories.splice(${i},1);save();refreshAdmin();renderProducts()">Delete</button></p>`).join('');
+ document.getElementById('pointsList').innerHTML=DB.points.map((pp,i)=>{const icon=pp.name.toLowerCase().includes('meru')?'🏠':'📍';const isFree=pp.fee===0;return `<div class="smart-row"><div class="left"><div class="dot">${icon}</div><div><div class="title">${pp.name}</div><div class="sub">${isFree?'Free delivery zone':'Delivery point'}</div></div></div><div class="fee ${isFree?'free':''}">${isFree?'FREE':'KSh '+pp.fee}</div><div class="actions"><button onclick="editPoint(${i})">✏️ Edit</button><button class="btn-red" onclick="deletePoint(${i})">🗑️ Delete</button></div></div>`;}).join('')||'<p>No pick points yet.</p>';
+ document.getElementById('staffList').innerHTML=DB.staff.map((s,i)=>`<div class="smart-row"><div class="left"><div class="dot">👤</div><div><div class="title">${s.name}</div><div class="sub">@${s.user} • ${s.canUpload?'✅ Can upload photos':'🔒 Cannot upload'}</div></div></div><div class="actions"><button onclick="toggleUploadPermission(${i})">${s.canUpload?'❌ Block Upload':'✅ Allow Upload'}</button><button onclick="resetStaffPassword(${i})">🔐 Reset Password</button><button class="btn-red" onclick="DB.staff.splice(${i},1);save();refreshAdmin();log('Removed staff ${s.name}')">Remove</button></div></div>`).join('');
+ document.getElementById('expenseList').innerHTML=DB.expenses.map((e,i)=>`<div class="smart-row"><div class="left"><div class="dot">💸</div><div><div class="title">${e.name}</div><div class="sub">Expense</div></div></div><div class="fee">KSh ${e.amt}</div><div class="actions"><button class="btn-red" onclick="DB.expenses.splice(${i},1);save();refreshAdmin()">Delete</button></div></div>`).join('');
+ document.getElementById('auditList').innerHTML=DB.audit.map(a=>`<p><b>${a.time}</b> - ${a.who} (${a.role}): ${a.msg}</p>`).join('');
+ document.getElementById('setShopName').value=DB.shopName||'Duka Lako';document.getElementById('setShipTo').value=DB.shipTo||'';document.getElementById('setOffer').value=DB.offerDates||'';document.getElementById('setTill').value=DB.till;document.getElementById('setWhats').value=DB.adminWhats;document.getElementById('setTarget').value=DB.target;document.getElementById('setAdminUser').value=DB.adminUser;document.getElementById('setAdminPass').value=DB.adminPass;document.getElementById('setRecoveryPin').value=DB.recoveryPin;
+ document.getElementById('logoPreview').innerHTML=DB.shopLogo?`<img src="${DB.shopLogo}" width="100" style="border-radius:12px;border:2px solid #25D366"><br><small>Current logo - choose a new photo to replace it</small>`:'<small>No logo yet - upload one above</small>';
+ document.getElementById('logoMsg').innerText='';
 }
-function logout(){ log('Logged out'); currentUser=null; currentRole=null; showView('customer'); }
-function tab(name,btn){
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
-  ['dash','orders','stock','points','staff','expenses','audit'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));
-  document.getElementById('tab-'+name).classList.remove('hidden');
+function refreshStaff(){
+ document.getElementById('staffWho').innerText='Logged in as: '+currentUser+' (Staff) - '+(DB.shopName||'Duka Lako');
+ const me=DB.staff.find(s=>s.name===currentUser);const canUpload=me&&me.canUpload;
+ document.getElementById('staffUploadAllowed').classList.toggle('hidden',!canUpload);
+ document.getElementById('staffUploadDenied').classList.toggle('hidden',canUpload);
+ document.getElementById('staffPType').innerHTML=DB.categories.map(c=>`<option>${c}</option>`).join('');
+ const today=new Date().toLocaleDateString();const todays=DB.orders.filter(o=>o.date.includes(today));
+ document.getElementById('sToday').innerText=todays.reduce((a,o)=>a+o.total,0);document.getElementById('sCount').innerText=todays.length;
+ document.getElementById('staffSales').innerHTML=`<div class="smart-list">${todays.map(o=>orderCard(o,false)).join('')||'<p>No sales today yet.</p>'}</div>`;
+ document.getElementById('staffOrders').innerHTML=`<div class="smart-list">${DB.orders.map(o=>orderCard(o)).join('')||'<p>No orders yet.</p>'}</div>`;
+ document.getElementById('staffStock').innerHTML=`<table><tr><th>Product</th><th>Type</th><th>Sizes</th><th>Selling Price</th><th>Stock</th></tr>`+DB.products.map(p=>`<tr><td>${p.name}</td><td>${p.type}</td><td>${p.sizes}</td><td>KSh ${p.sell}</td><td>${p.qty} ${p.qty<=p.alert?'⚠️ LOW':''}</td></tr>`).join('')+'</table>';
+ document.getElementById('staffAudit').innerHTML=DB.audit.filter(a=>a.who===currentUser).map(a=>`<p><b>${a.time}</b> - ${a.msg}</p>`).join('')||'No actions yet.';
 }
-function refreshPanel(){
-  const isAdmin=currentRole==='admin';
-  document.getElementById('panelTitle').innerText=isAdmin?'Admin Panel':'Staff Panel - Sales Only';
-  document.getElementById('whoIs').innerText='Logged in as: '+currentUser+' ('+currentRole+')';
-  // Staff cannot see profit / staff / expenses / points editing
-  document.querySelectorAll('.adminOnly').forEach(e=>e.style.display=isAdmin?'block':'none');
-  ['pointsTab','staffTab','expensesTab'].forEach(id=>document.getElementById(id).style.display=isAdmin?'inline-block':'none');
-  document.getElementById('stockAdminOnly').style.display=isAdmin?'block':'none';
-  document.getElementById('pointsAdminOnly').style.display=isAdmin?'block':'none';
-
-  const sales=DB.orders.reduce((a,o)=>a+o.total,0);
-  const stockVal=DB.products.reduce((a,p)=>a+p.qty*p.sell,0);
-  const cost=DB.orders.reduce((a,o)=>a+o.sub*0.55,0); // approx cost, admin edits buying price in real version
-  const gross=sales-cost, exp=DB.expenses.reduce((a,e)=>a+e.amt,0), net=gross-exp;
-  document.getElementById('kSales').innerText=sales; document.getElementById('kStock').innerText=stockVal;
-  document.getElementById('kGross').innerText=gross; document.getElementById('kNet').innerText=net; document.getElementById('kExp').innerText=exp;
-  document.getElementById('kOrders').innerText=DB.orders.length;
-  document.getElementById('kLow').innerText=DB.products.filter(p=>p.qty<=p.alert).map(p=>p.name).join(', ')||'None';
-  document.getElementById('kProgress').innerText='+'+Math.min(100,Math.round(sales/50000*100))+'% of KSh 50,000 target';
-
-  const orderHTML=DB.orders.map(o=>`<tr><td>#${o.id}<br>${o.date}</td><td>${o.customer}<br>${o.phone}</td><td>${o.items}</td><td>${o.point}</td><td>KSh ${o.total}</td><td>${o.pay}</td><td>${o.status} <button onclick="updateOrder(${o.id})">Update Sale</button> <button onclick="printReceipt(${o.id})">Receipt</button></td></tr>`).join('');
-  document.getElementById('dashOrders').innerHTML=`<table><tr><th>Order</th><th>Customer</th><th>Items</th><th>Point</th><th>Total</th><th>Pay</th><th>Action</th></tr>${orderHTML}</table>`;
-  document.getElementById('ordersList').innerHTML=document.getElementById('dashOrders').innerHTML;
-
-  document.getElementById('stockList').innerHTML=`<table><tr><th>Photo / Name</th><th>Type / Gender / Age / Sizes</th><th>Buying (Admin)</th><th>Selling</th><th>Stock</th><th>Action</th></tr>`+DB.products.map(p=>`<tr><td><img src="${p.img}" width="60"><br>${p.name}</td><td>${p.type} / ${p.gender} / ${p.age}<br>${p.sizes}</td><td>${isAdmin?'KSh '+p.buy:'🔒 Hidden'}</td><td>KSh ${p.sell}</td><td>${p.qty} ${p.qty<=p.alert?'⚠️ LOW':''}</td><td>${isAdmin?`<button onclick="editProduct(${p.id})">Edit Price / Stock / Photo</button> <button class="btn-red" onclick="deleteProduct(${p.id})">Delete</button>`:'<small>Staff: view only</small>'}</td></tr>`).join('')+'</table>';
-  document.getElementById('pointsList').innerHTML=DB.points.map((pp,i)=>`<p>${pp.name} - KSh ${pp.fee} ${isAdmin?`<button onclick="editPoint(${i})">Edit</button> <button class="btn-red" onclick="DB.points.splice(${i},1);save();refreshPanel()">Delete</button>`:''}</p>`).join('');
-  document.getElementById('staffList').innerHTML=DB.staff.map((s,i)=>`<p>${s.name} (${s.user}) <button class="btn-red" onclick="DB.staff.splice(${i},1);save();refreshPanel();log('Removed staff ${s.name}')">Remove</button></p>`).join('');
-  document.getElementById('expenseList').innerHTML=DB.expenses.map(e=>`<p>${e.name} - KSh ${e.amt}</p>`).join('');
-  document.getElementById('auditList').innerHTML=DB.audit.map(a=>`<p><b>${a.time}</b> - ${a.who}: ${a.msg}</p>`).join('');
+function printReceipt(id){
+ const o=DB.orders.find(x=>x.id===id);const r=document.getElementById('receiptWrap');r.classList.remove('hidden');
+ const badge=o.status==='Paid'?'background:#16a34a':o.status==='Delivered'?'background:#2563eb':o.status==='Returned'?'background:#dc2626':'background:#d97706';
+ r.innerHTML=`
+ <div id="receipt" style="background:#fff;border-radius:16px;overflow:hidden;border:2px solid #111;max-width:480px;margin:auto">
+  <div style="background:#111;color:#fff;padding:20px;text-align:center">${DB.shopLogo?`<img src="${DB.shopLogo}" style="width:70px;height:70px;object-fit:cover;border-radius:50%;border:3px solid #25D366"><br>`:''}<h2 style="margin:0">${(DB.shopName||'DUKA LAKO').toUpperCase()} 👕</h2><p style="margin:5px 0;font-size:13px">Meru Town | Till ${DB.till} | ${DB.adminWhats}</p><span style="display:inline-block;padding:5px 14px;border-radius:20px;color:#fff;font-weight:700;font-size:13px;${badge}">${o.status.toUpperCase()}</span></div>
+  <div style="padding:20px"><p><b>Receipt #${o.id}</b><br>Customer: <b>${o.customer}</b> - ${o.phone}<br>Date: ${o.date}<br>Pick Point: <b>${o.point}</b><br>Payment: ${o.pay}</p><hr style="border:1px dashed #ddd"><div style="white-space:pre-line;font-size:14px">${o.items}</div><hr style="border:1px dashed #ddd"><table style="width:100%"><tr><td>Subtotal:</td><td style="text-align:right">KSh ${o.sub}</td></tr><tr><td>Delivery:</td><td style="text-align:right">KSh ${o.fee}</td></tr><tr style="font-size:18px"><td><b>Total:</b></td><td style="text-align:right"><b>KSh ${o.total}</b></td></tr></table><div style="background:#f0fdf4;padding:12px;border-radius:10px;margin-top:12px;text-align:center;font-size:13px">✅ Free Packaging<br>✅ Refund / Exchange within 2 days if size does not fit<br>🙏 Thank you!</div></div>
+  <div style="background:#25D366;color:#fff;padding:12px;text-align:center;font-size:13px">Powered by GlobaltechKE | www.globaltechke.com</div>
+ </div>
+ <div style="text-align:center;margin-top:15px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button><button class="btn btn-green" onclick="shareReceiptWhatsApp(${o.id})">💬 Send via WhatsApp</button><button class="btn btn-blue" onclick="shareReceiptBluetooth(${o.id})">📤 Share / Bluetooth</button><button onclick="document.getElementById('receiptWrap').classList.add('hidden')">Close</button></div>`;
+ r.scrollIntoView({behavior:'smooth'});log(`Viewed receipt #${id}`);save();
 }
-function updateOrder(id){ const o=DB.orders.find(x=>x.id===id); const s=prompt('Update status: New / Paid / Delivered / Returned',o.status); if(s){o.status=s; log('Updated order #'+id+' to '+s); save(); refreshPanel();} }
-function printReceipt(id){ const o=DB.orders.find(x=>x.id===id); const r=document.getElementById('receipt'); r.classList.remove('hidden'); r.innerHTML=`<div style="background:#111;color:#fff;padding:15px;text-align:center"><h2>DUKA LAKO 👕</h2></div><p>Receipt #${o.id}<br>${o.customer} - ${o.phone}<br>${o.date}</p><p>${o.items}</p><p><b>Total: KSh ${o.total}</b> - ${o.pay}</p><button class="btn" onclick="window.print()">Print / PDF / Bluetooth</button>`; window.scrollTo(0,0); r.scrollIntoView(); }
-function addProduct(){ const p={id:Date.now(),name:document.getElementById('pName').value,type:document.getElementById('pType').value,gender:document.getElementById('pGender').value,age:document.getElementById('pAge').value,sizes:document.getElementById('pSize').value,buy:+document.getElementById('pBuy').value||0,sell:+document.getElementById('pSell').value||0,qty:+document.getElementById('pQty').value||0,alert:+document.getElementById('pAlert').value||5,img:document.getElementById('pImg').value||'https://via.placeholder.com/400x400?text=Clothes'}; if(!p.name) return alert('Weka jina'); DB.products.push(p); log('Added product '+p.name); save(); refreshPanel(); renderProducts(); }
-function editProduct(id){ const p=DB.products.find(x=>x.id===id); p.buy=+prompt('Buying Price',p.buy)||p.buy; p.sell=+prompt('Selling Price',p.sell)||p.sell; p.qty=+prompt('Stock Qty',p.qty)||p.qty; const img=prompt('Photo link (weka mpya kama unataka kubadilisha)',p.img); if(img) p.img=img; log('Edited '+p.name+' - price/stock/photo'); save(); refreshPanel(); renderProducts(); }
-function deleteProduct(id){ if(!confirm('Delete?')) return; DB.products=DB.products.filter(p=>p.id!==id); log('Deleted product #'+id); save(); refreshPanel(); renderProducts(); }
-function addPoint(){ const n=document.getElementById('ppName').value, f=+document.getElementById('ppFee').value||0; if(!n) return; DB.points.push({name:n,fee:f}); log('Added pick point '+n); save(); refreshPanel(); renderProducts(); }
-function editPoint(i){ DB.points[i].fee=+prompt('New delivery fee for '+DB.points[i].name,DB.points[i].fee)||DB.points[i].fee; log('Edited pick point '+DB.points[i].name); save(); refreshPanel(); renderProducts(); }
-function addStaff(){ const n=document.getElementById('sName').value,u=document.getElementById('sUser').value,p=document.getElementById('sPass').value; if(!u) return; DB.staff.push({name:n,user:u,pass:p}); log('Added staff '+n); save(); refreshPanel(); }
-function addExpense(){ const n=document.getElementById('eName').value,a=+document.getElementById('eAmt').value||0; DB.expenses.push({name:n,amt:a}); log('Added expense '+n+' KSh '+a); save(); refreshPanel(); }
-
-renderProducts();
+function shareReceiptWhatsApp(id){const o=DB.orders.find(x=>x.id===id);const msg=`🧾 *${(DB.shopName||'DUKA LAKO').toUpperCase()} RECEIPT* 🧾\n\nReceipt #${o.id}\nCustomer: ${o.customer}\nDate: ${o.date}\nPick Point: ${o.point}\nStatus: ${o.status}\n\nItems:\n${o.items}\n\nSubtotal: KSh ${o.sub}\nDelivery: KSh ${o.fee}\n*Total: KSh ${o.total}*\nPayment: ${o.pay}\n\n✅ Free Packaging\n✅ Exchange within 2 days if size does not fit\n\nThank you! 🙏`;window.open(`https://wa.me/${o.phone}?text=${encodeURIComponent(msg)}`,'_blank');log(`Sent receipt #${id} via WhatsApp`);save();}
+async function shareReceiptBluetooth(id){const o=DB.orders.find(x=>x.id===id);const text=`${DB.shopName||'DUKA LAKO'} RECEIPT #${o.id}\nCustomer: ${o.customer}\nItems:\n${o.items}\nTotal: KSh ${o.total} - ${o.status}\nPayment: ${o.pay}\nPick Point: ${o.point}\nThank you!`;if(navigator.share){try{await navigator.share({title:`Receipt #${o.id} - ${DB.shopName||'Duka Lako'}`,text:text});log(`Shared receipt #${id} via Share/Bluetooth`);save();}catch(e){}}else{navigator.clipboard.writeText(text);alert('Receipt copied! Use Print / Save PDF or paste in WhatsApp / Bluetooth.');}}
+function handleImageUpload(input,who){
+ const files=[...input.files].slice(0,11);const preview=document.getElementById(who==='admin'?'uploadPreview':'staffUploadPreview');preview.innerHTML='';
+ const target=who==='admin'?uploadedImages:staffUploadedImages;target.length=0;
+ files.forEach((file,index)=>{const reader=new FileReader();reader.onload=e=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');const maxW=800;const scale=Math.min(1,maxW/img.width);canvas.width=img.width*scale;canvas.height=img.height*scale;canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const compressed=canvas.toDataURL('image/jpeg',0.8);target.push(compressed);preview.innerHTML+=`<div style="position:relative"><img src="${compressed}" width="90" height="90" style="object-fit:cover;border-radius:10px;border:2px solid ${index===0?'#25D366':'#ddd'}"><small style="position:absolute;bottom:0;left:0;background:#111;color:#fff;padding:2px 6px;border-radius:6px;font-size:10px">${index===0?'⭐ MAIN':'Photo '+(index+1)}</small></div>`;};img.src=e.target.result;};reader.readAsDataURL(file);});
+}
+function clearUpload(){uploadedImages=[];document.getElementById('pImages').value='';document.getElementById('uploadPreview').innerHTML='';document.getElementById('pImg').value='';}
+function getCheckedSizes(){return [...document.querySelectorAll('#sizeChecks input:checked')].map(i=>i.value).join(',')||'L,XL,2XL,3XL';}
+function addProduct(){
+ const name=document.getElementById('pName').value.trim();if(!name)return alert('Enter product name');
+ const mainImg=uploadedImages[0]||document.getElementById('pImg').value||'https://via.placeholder.com/400x400?text=Clothes';
+ const colors=(document.getElementById('pColors').value||'Dark Blue,Black').split(',').map(s=>s.trim()).filter(Boolean);
+ const old=+document.getElementById('pOld').value||0;
+ const p={id:Date.now(),name:name,type:document.getElementById('pType').value,gender:document.querySelector('input[name="pGender"]:checked')?.value||'Women',age:document.getElementById('pAge').value,sizes:getCheckedSizes(),buy:+document.getElementById('pBuy').value||0,sell:+document.getElementById('pSell').value||0,old:old,qty:+document.getElementById('pQty').value||0,alert:+document.getElementById('pAlert').value||5,img:mainImg,gallery:uploadedImages.length?[...uploadedImages]:[mainImg],colors:colors,rating:+document.getElementById('pRating').value||4.5,reviews:+document.getElementById('pReviews').value||0,offer:document.getElementById('pOffer').value||DB.offerDates};
+ DB.products.push(p);log(`Added product ${p.name} - ${p.gender} - Sizes ${p.sizes} - Colors ${colors.join(',')} - ${p.gallery.length} photo(s)`);save();refreshAdmin();renderProducts();clearUpload();document.getElementById('pName').value='';alert(`✅ ${p.name} added! Colors: ${colors.join(', ')} | Photos: ${p.gallery.length}`);
+}
+function staffAddProduct(){
+ const me=DB.staff.find(s=>s.name===currentUser);if(!me||!me.canUpload)return alert('You do not have upload permission. Ask Admin.');
+ const name=document.getElementById('staffPName').value.trim();if(!name)return alert('Enter product name');if(!staffUploadedImages.length)return alert('Select at least 1 photo from phone/computer');
+ const sizes=[...document.querySelectorAll('.staffSize:checked')].map(i=>i.value).join(',')||'L,XL,2XL,3XL';const gender=document.querySelector('input[name="staffGender"]:checked')?.value||'Women';
+ const colors=(document.getElementById('staffPColors').value||'Dark Blue,Black').split(',').map(s=>s.trim()).filter(Boolean);
+ const p={id:Date.now(),name:name,type:document.getElementById('staffPType').value,gender:gender,age:"Adult 18+",sizes:sizes,buy:0,sell:+document.getElementById('staffPSell').value||0,old:0,qty:+document.getElementById('staffPQty').value||0,alert:5,img:staffUploadedImages[0],gallery:[...staffUploadedImages],uploadedBy:currentUser,needsReview:true,colors:colors,rating:4.5,reviews:0,offer:DB.offerDates};
+ DB.products.push(p);log(`Staff ${currentUser} uploaded ${p.name} - ${p.gender} - ${p.sizes}`);save();refreshStaff();refreshAdmin();renderProducts();staffUploadedImages=[];document.getElementById('staffPImages').value='';document.getElementById('staffUploadPreview').innerHTML='';document.getElementById('staffPName').value='';alert('✅ Uploaded! Admin will set buying price.');
+}
+function editProduct(id){const p=DB.products.find(x=>x.id===id);p.buy=+prompt('Buying Price',p.buy)||p.buy;p.sell=+prompt('Selling Price',p.sell)||p.sell;p.old=+prompt('Old Price (for -% discount)',getOld(p))||p.old;p.rating=+prompt('Rating e.g 2.2',getRating(p))||p.rating;p.reviews=+prompt('Reviews count e.g 12',getReviews(p))||0;p.qty=+prompt('Stock Qty',p.qty)||p.qty;const g=prompt('Gender - Men / Women / Unisex',p.gender);if(g)p.gender=g;const sz=prompt('Sizes - e.g L,XL,2XL,3XL or S,L,XL,XXL,XXXL',p.sizes);if(sz)p.sizes=sz;const col=prompt('Colors - comma separated',(p.colors||[]).join(','));if(col)p.colors=col.split(',').map(s=>s.trim()).filter(Boolean);const img=prompt('Photo link - OR leave empty',p.img);if(img)p.img=img;p.needsReview=false;log(`Edited ${p.name} - price/old/rating/colors/sizes`);save();refreshAdmin();renderProducts();}
+function deleteProduct(id){if(!confirm('Delete?'))return;DB.products=DB.products.filter(p=>p.id!==id);log('Deleted product #'+id);save();refreshAdmin();renderProducts();}
+function addCategory(){const c=document.getElementById('newCat').value.trim();if(!c)return;if(!DB.categories.includes(c))DB.categories.push(c);log('Added category '+c);save();refreshAdmin();renderProducts();}
+function addPoint(){const n=document.getElementById('ppName').value.trim(),f=+document.getElementById('ppFee').value||0;if(!n)return;DB.points.push({name:n,fee:f});log('Added pick point '+n);save();refreshAdmin();renderProducts();}
+function editPoint(i){const old=DB.points[i];const newName=prompt('Pick point name:',old.name);if(!newName)return;const newFee=prompt('Delivery fee for '+newName+':',old.fee);if(newFee===null)return;DB.points[i]={name:newName.trim(),fee:+newFee||0};log('Edited pick point '+newName+' - KSh '+DB.points[i].fee);save();refreshAdmin();renderProducts();}
+function deletePoint(i){if(!confirm('Delete '+DB.points[i].name+'?'))return;log('Deleted pick point '+DB.points[i].name);DB.points.splice(i,1);save();refreshAdmin();renderProducts();}
+function addStaff(){const n=document.getElementById('sName').value,u=document.getElementById('sUser').value,p=document.getElementById('sPass').value;const canUpload=document.getElementById('sCanUpload').checked;if(!u||!p)return alert('Enter username and password');DB.staff.push({name:n,user:u,pass:p,canUpload:canUpload});log(`Added staff ${n} - Upload: ${canUpload?'YES':'NO'}`);save();refreshAdmin();}
+function toggleUploadPermission(i){DB.staff[i].canUpload=!DB.staff[i].canUpload;log(`${DB.staff[i].canUpload?'Allowed':'Removed'} upload for ${DB.staff[i].name}`);save();refreshAdmin();}
+function addExpense(){const n=document.getElementById('eName').value,a=+document.getElementById('eAmt').value||0;DB.expenses.push({name:n,amt:a});log('Added expense '+n+' KSh '+a);save();refreshAdmin();}
+function saveSettings(){
+  const newName=document.getElementById('setShopName').value.trim();
+  if(newName) DB.shopName=newName;
+  DB.shipTo=document.getElementById('setShipTo').value||DB.shipTo;
+  DB.offerDates=document.getElementById('setOffer').value||DB.offerDates;
+  DB.till=document.getElementById('setTill').value||DB.till;
+  DB.adminWhats=document.getElementById('setWhats').value||DB.adminWhats;
+  DB.target=+document.getElementById('setTarget').value||DB.target;
+  const newUser=document.getElementById('setAdminUser').value.trim(); if(newUser) DB.adminUser=newUser;
+  const newPass=document.getElementById('setAdminPass').value.trim(); if(newPass) DB.adminPass=newPass;
+  const newPin=document.getElementById('setRecoveryPin').value.trim(); if(newPin) DB.recoveryPin=newPin;
+  log('Updated settings - Shop renamed to '+(DB.shopName||'Duka Lako'));
+  save(); applyShopName(); refreshAdmin(); renderProducts(); alert('✅ Settings saved! Shop name is now: '+(DB.shopName||'Duka Lako'));
+}
+applyShopName(); renderProducts();
 </script>
 </body>
 </html>
